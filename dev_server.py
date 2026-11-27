@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent / "dist"
 PAGES = {
     "/" if path.name == "index.html" else "/" + path.relative_to(ROOT).with_suffix("").as_posix():
     "/" + path.relative_to(ROOT).as_posix()
-    for path in [*ROOT.glob("*.html"), *ROOT.glob("compare/*.html")]
+    for path in [*ROOT.glob("*.html"), *ROOT.glob("compare/*.html"), *ROOT.glob("blog/*.html")]
 }
 LEGACY_URLS = {file: route for route, file in PAGES.items()}
 LEGACY_URLS["/index"] = "/"
