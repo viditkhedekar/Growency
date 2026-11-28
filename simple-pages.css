@@ -11,6 +11,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid #111114; outline-offs
 main { padding: clamp(45px, 8vw, 100px) 0; }
 h1 { margin: 0; font-size: clamp(48px, 8vw, 94px); line-height: 1; letter-spacing: -.06em; }
 main > p { margin: 16px 0 28px; color: #55555c; font-size: 18px; }
+.about-main p { max-width: 68ch; }
+.about-main section { margin-top: 32px; }
+.about-main h2 { margin: 0 0 8px; letter-spacing: -.025em; }
+.about-main section p { margin: 0 0 12px; }
 #scheduler-stage { margin: 24px 0 16px; padding: 16px; border-radius: 22px; border: 1px solid #e5e5e6; }
 #scheduler-title { color: #735019; font-size: 19px; margin: 0 0 12px; }
 #calendly-embed iframe { width: 100%; min-height: 520px; border: 0; }

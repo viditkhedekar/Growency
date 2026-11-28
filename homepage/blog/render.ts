@@ -84,6 +84,7 @@ function layout({ title, description, path, type, content }: {
   ${content}
   <footer class="blog-footer wrap">
     <a href="/">Growency</a>
+    <a href="/about">About Growency</a>
     <a href="/contact">Contact</a>
     <a href="/privacy">Privacy</a>
   </footer>
@@ -170,7 +171,7 @@ export function renderBlogPages() {
 }
 
 export function renderSitemap(blogPaths: Iterable<string>) {
-  const paths = ['/', '/book', '/contact', '/careers', '/privacy', ...blogPaths];
+  const paths = ['/', '/about', '/book', '/contact', '/careers', '/privacy', ...blogPaths];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`).join('\n')}
