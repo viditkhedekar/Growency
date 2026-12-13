@@ -32,18 +32,20 @@ body {
 }
 
 body::before {
+  --satin-veil: radial-gradient(ellipse 64% 47% at 46% 44%, #fbfafd 12%, #fbfafde8 53%, #fbfafd70 80%, transparent 100%);
   content: "";
   position: fixed;
   z-index: -1;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(110deg, #fcfbff30, #fff0 70%),
+    var(--satin-veil),
     url("./satin-folds.jpg") center / cover no-repeat;
 }
 
 @media (min-aspect-ratio: 1/1) {
   body::before {
+    --satin-veil: radial-gradient(ellipse 52% 46% at 47% 65%, #fbfafd 12%, #fbfafde8 53%, #fbfafd70 80%, transparent 100%);
     inset: 50% auto auto 50%;
     width: 100vh;
     height: 100vw;
