@@ -26,6 +26,12 @@
     article { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: #fff; }
     article p:last-child { margin-bottom: 0; }
     .pitch { background: #ede2fa; border-radius: 14px; padding: clamp(22px, 5vw, 46px); margin: 14px 0 42px; }
+    .pricing { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .pricing th, .pricing td { padding: 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .pricing tbody th { font-weight: 700; }
+    .pricing tbody th span { display: block; margin-top: 3px; color: var(--muted); font-weight: 400; }
+    .pricing th:last-child, .pricing td:last-child { padding-left: 18px; text-align: right; white-space: nowrap; }
+    .pricing tfoot { font-weight: 700; }
     .button { display: inline-block; color: #fff; background: var(--accent); border-radius: 7px; padding: 10px 16px; font-weight: 650; text-decoration: none; }
     footer { padding: 0 0 28px; color: var(--muted); font-size: .9rem; }
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
@@ -74,8 +80,24 @@
     </section>
 
     <section class="pitch" aria-labelledby="pilot">
-      <h2 id="pilot">Run the first pilot with Growency</h2>
-      <p><strong>Proposed fee of £2,500.</strong> Growency builds the campaign page, produces the demo creatives, recruits the first cohort and reports how people used Moonshot. Moonshot provides product access and approves the demos. Media and placement fees are agreed separately.</p>
+      <h2 id="pilot">What Growency would charge</h2>
+      <p>Commission any of these pieces individually or run the full pilot for £2,500.</p>
+      <table class="pricing" aria-labelledby="pilot">
+        <thead>
+          <tr><th scope="col">Deliverable</th><th scope="col">Fee</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Campaign landing page <span>Write, design and build one page for the first audience, with a trial or waitlist signup.</span></th><td>£550</td></tr>
+          <tr><th scope="row">Three short ad creatives <span>Script and edit three vertical demos, one per audience, using staged examples and approved footage.</span></th><td>£650</td></tr>
+          <tr><th scope="row">First-cohort recruitment <span>Build a recruiter prospect list, run direct outreach and pitch one newsletter or community placement.</span></th><td>£700</td></tr>
+          <tr><th scope="row">Meta ads test <span>Set up and manage one Facebook and Instagram test within a budget we agree together.</span></th><td>£350</td></tr>
+          <tr><th scope="row">Tracking and results <span>Track signups and review activation and week-two retention using the product data Moonshot can share.</span></th><td>£250</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Full pilot</th><td>£2,500</td></tr>
+        </tfoot>
+      </table>
+      <p>Meta ad spend and any paid newsletter or community placement fees are separate. Moonshot provides product access and approves the demos.</p>
       <a class="button" href="/book">Talk through the pilot</a>
     </section>
   </main>
