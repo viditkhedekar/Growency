@@ -25,9 +25,10 @@
 body {
   margin: 0;
   background:
-    url("./paper-grain.png"),
-    radial-gradient(ellipse at 76% 460px, #f0eef7, transparent 760px),
-    linear-gradient(180deg, #fdfcfe, #faf9fc 1050px, #fdfcfd);
+    repeating-linear-gradient(45deg, #6259741a 0 0.9px, #ffffffa8 1.2px 2px, transparent 2.6px 7px),
+    repeating-linear-gradient(135deg, #62597416 0 0.9px, transparent 1.5px 7px),
+    radial-gradient(ellipse at 76% 420px, #ebeaf3, transparent 740px),
+    #faf9f6;
   color: var(--ink);
   font: 450 1rem/1.5 Aspekta, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
