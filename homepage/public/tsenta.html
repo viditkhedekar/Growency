@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tsenta monitors over 300,000 company career pages, tailors your résumé, and applies for you.">
+  <meta name="theme-color" content="#fbfcfa">
+  <title>Tsenta — Be the first to apply</title>
+  <link rel="icon" href="/tsenta-assets/marks/tsenta.png">
+  <link rel="preload" href="/tsenta-assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/tsenta-assets/hero.css">
+  <link rel="stylesheet" href="/tsenta-assets/mosaic.css">
+  <link rel="stylesheet" href="/tsenta-assets/demo.css">
+  <link rel="stylesheet" href="/tsenta-assets/landing.css">
+  <script src="/tsenta-assets/hero.js" defer></script>
+  <script src="/tsenta-assets/mosaic.js" defer></script>
+  <script src="/tsenta-assets/demo.js" defer></script>
+</head>
+<body class="mosaic-page">
+  <header class="mosaic-header">
+    <a class="wordmark" href="https://tsenta.com/" aria-label="Tsenta home">
+      <img src="/tsenta-assets/marks/tsenta.png" width="50" height="50" alt="">Tsenta
+    </a>
+    <a class="backing" href="https://www.ycombinator.com/companies/tsenta">
+      <span class="yc" aria-hidden="true">Y</span>
+      <span>Backed by <span class="full-name">Y Combinator</span><span class="short-name">YC</span></span>
+    </a>
+    <nav aria-label="Tsenta">
+      <a class="section-link" href="#how-it-works">How it works</a>
+      <a class="pricing" href="#plans">Pricing</a>
+      <a class="sign-in" href="https://dashboard.tsenta.com/">Sign in <span class="arrow" aria-hidden="true"></span></a>
+    </nav>
+  </header>
+
+  <main class="mosaic-main">
+    <section class="intro" aria-labelledby="hero-title">
+      <figure class="coverage-mosaic">
+        <div class="mosaic-art" role="img" aria-label="300,000 plus, formed by miniature job cards. Ten cursors mark matching jobs green.">
+          <div class="number-fallback" aria-hidden="true">300,000+</div>
+          <div class="number-tiles" aria-hidden="true"></div>
+          <div class="number-cursors" aria-hidden="true"></div>
+          <div class="number-reactions" aria-hidden="true"></div>
+        </div>
+        <figcaption class="mosaic-caption">
+          Company career pages monitored for new jobs
+          <button class="mosaic-playback" type="button" aria-label="Pause animation" title="Pause animation" hidden>
+            <span aria-hidden="true"></span>
+          </button>
+        </figcaption>
+      </figure>
+
+      <h1 id="hero-title">Be the <span class="first-word">first</span><span class="inline-art" aria-hidden="true">
+          <img src="/tsenta-assets/bolt-mosaic.webp" width="50" height="50" alt="">
+          <img src="/tsenta-assets/thumb-mosaic.webp" width="50" height="50" alt="">
+        </span> to apply<br class="wide-break"> to every job that fits you.</h1>
+      <p class="pitch">Tsenta finds roles that fit, tailors your résumé for each one, and submits the application for you.</p>
+      <a class="start" href="https://dashboard.tsenta.com/">
+        Get started free <span class="arrow" aria-hidden="true"></span>
+      </a>
+      <p class="offer">25 free applications <span>·</span> No card required</p>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="dashboard-preview">
+        <div class="dashboard-header">
+          <h2 id="demo-title"><img src="/tsenta-assets/marks/tsenta.png" width="28" height="28" alt=""> Dashboard preview</h2>
+          <span class="demo-badge">Sample data</span>
+        </div>
+        <div class="dashboard-content">
+          <div class="demo-toolbar">
+            <div class="dashboard-switch" role="group" aria-label="Preview view">
+              <button type="button" aria-pressed="true" aria-controls="demo-matches">Job matches</button>
+              <button type="button" aria-pressed="false" aria-controls="demo-applications">Applications</button>
+            </div>
+            <button class="demo-reset" type="button" hidden>Reset preview</button>
+          </div>
+          <p class="demo-feedback" role="status" aria-atomic="true"></p>
+          <div id="demo-matches" class="demo-view">
+            <div class="demo-grid">
+              <article class="demo-job">
+                <p class="company"><img src="/tsenta-assets/marks/stripe.png" width="24" height="24" alt=""> Stripe</p>
+                <h3>Product Designer</h3>
+                <p class="location">New York · Full-time</p>
+                <div class="demo-job-footer">
+                  <span class="status match">98% match</span>
+                  <button class="demo-review" type="button" data-job="stripe" aria-label="Review Stripe application" hidden>Review <span class="arrow" aria-hidden="true"></span></button>
+                </div>
+              </article>
+              <article class="demo-job">
+                <p class="company"><img src="/tsenta-assets/marks/vercel.png" width="24" height="24" alt=""> Vercel</p>
+                <h3>Frontend Engineer</h3>
+                <p class="location">Remote · Full-time</p>
+                <div class="demo-job-footer">
+                  <span class="status match">96% match</span>
+                  <button class="demo-review" type="button" data-job="vercel" aria-label="Review Vercel application" hidden>Review <span class="arrow" aria-hidden="true"></span></button>
+                </div>
+              </article>
+              <article class="demo-job">
+                <p class="company"><img src="/tsenta-assets/marks/figma.png" width="24" height="24" alt=""> Figma</p>
+                <h3>Design Engineer</h3>
+                <p class="location">San Francisco · Full-time</p>
+                <div class="demo-job-footer">
+                  <span class="status match">94% match</span>
+                  <button class="demo-review" type="button" data-job="figma" aria-label="Review Figma application" hidden>Review <span class="arrow" aria-hidden="true"></span></button>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div id="demo-applications" class="demo-view" hidden>
+            <ul class="demo-applications">
+              <li>
+                <img src="/tsenta-assets/marks/notion.png" width="24" height="24" alt="">
+                <span><strong>Software Engineer</strong><small>Notion</small></span>
+                <span class="status submitted">Submitted</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <dialog class="review-dialog" aria-labelledby="review-title" aria-describedby="review-note">
+        <form class="review-form">
+          <div class="review-header">
+            <img class="review-logo" width="34" height="34" alt="">
+            <div>
+              <p class="review-company"></p>
+              <h3 id="review-title"></h3>
+            </div>
+            <button class="review-close" type="button" aria-label="Close application review">×</button>
+          </div>
+          <div class="review-content">
+            <p id="review-note">Sample application. Changes stay in this preview.</p>
+            <dl class="resume-original">
+              <dt>Original résumé bullet</dt>
+              <dd></dd>
+            </dl>
+            <label class="tailored-label" for="review-resume">Tailored résumé bullet</label>
+            <textarea id="review-resume" name="resume" rows="3" required></textarea>
+          </div>
+          <div class="review-footer">
+            <button class="review-cancel" type="button">Cancel</button>
+            <button class="start review-submit" type="submit">Submit in demo <span class="arrow" aria-hidden="true"></span></button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <section class="page-section workflow-section" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="section-heading">
+        <p class="section-label">How it works</p>
+        <h2 id="workflow-title">From new opening<br>to application sent.</h2>
+      </div>
+      <ol class="workflow-steps">
+        <li>
+          <div class="step-visual find-visual" aria-hidden="true">
+            <div class="match-slip match-slip-behind"></div>
+            <div class="match-slip">
+              <img src="/tsenta-assets/marks/figma.png" alt="" width="34" height="34">
+              <span><b>Design Engineer</b><small>Figma · San Francisco</small></span>
+              <strong>94%</strong>
+            </div>
+          </div>
+          <div class="step-copy">
+            <h3>Find roles that fit</h3>
+            <p>Tell Tsenta what you’re looking for. Get a feed ranked against your résumé and preferences.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-visual tailor-visual" aria-hidden="true">
+            <div class="resume-slip">
+              <b>Résumé for Design Engineer</b>
+              <span class="resume-line"></span>
+              <span class="resume-highlight">Built and maintained a design system</span>
+              <span class="resume-line short"></span>
+            </div>
+          </div>
+          <div class="step-copy">
+            <h3>Tailor the application</h3>
+            <p>Tsenta adapts your résumé to the role and drafts a cover letter when the application takes one. Turn on review to approve changes before they’re sent.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-visual track-visual" aria-hidden="true">
+            <div class="track-slip">
+              <span class="track-check">✓</span>
+              <span><b>Application submitted</b><small>Design Engineer · Figma</small></span>
+            </div>
+          </div>
+          <div class="step-copy">
+            <h3>Submit and track</h3>
+            <p>Choose a role and Tsenta completes the employer’s form. Follow submissions and recruiter replies from your tracker.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="page-section channels-section" aria-labelledby="channels-title">
+      <div class="section-heading">
+        <h2 id="channels-title">Pick up your search<br>wherever you are.</h2>
+        <p>Review matches from your phone, say yes to a role over text, or save a job you find in Chrome.</p>
+      </div>
+      <div class="channel-links">
+        <a href="https://tsenta.com/mobile">
+          <span><strong>Mobile apps</strong><small>iOS and Android</small></span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+        <a href="https://tsenta.com/messaging">
+          <span><strong>Messaging</strong><small>iMessage and WhatsApp</small></span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+        <a href="https://chromewebstore.google.com/detail/tsenta/momaobilceffibifldnhndcehhdjgaob">
+          <span><strong>Chrome extension</strong><small>Send jobs to Tsenta as you browse</small></span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="page-section plans-section" id="plans" aria-labelledby="plans-title">
+      <div class="section-heading">
+        <p class="section-label">Pricing</p>
+        <h2 id="plans-title">Start with 25 applications.</h2>
+        <p>Tsenta tailors and submits your first 25 for free, with no card required.</p>
+      </div>
+      <div class="plan-grid">
+        <article>
+          <h3>Starter</h3>
+          <p class="price">$19<span> / month</span></p>
+          <p class="allowance">600 applications per 30 days</p>
+          <p>Pick matching roles from your feed. Tsenta fills out and sends each application.</p>
+        </article>
+        <article>
+          <h3>Pro</h3>
+          <p class="price">$39<span> / month</span></p>
+          <p class="allowance">1,500 applications per 30 days</p>
+          <p>More applications, with the same résumé tailoring and tracking.</p>
+        </article>
+        <article class="power-plan">
+          <h3>Power</h3>
+          <p class="price">$99<span> / month</span></p>
+          <p class="allowance">4,500 applications per 30 days</p>
+          <p>Includes Auto Apply for eligible matches within the filters and daily cap you set.</p>
+        </article>
+      </div>
+      <div class="plans-links">
+        <span>Monthly prices shown in USD.</span>
+        <a class="text-link" href="https://tsenta.com/pricing">See local pricing and compare plans <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <section class="page-section questions-section" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <p class="section-label">FAQ</p>
+        <h2 id="faq-title">A few things<br>to know.</h2>
+      </div>
+      <div class="questions">
+        <details>
+          <summary>Do I choose which jobs to apply to?</summary>
+          <p>Yes. You can choose from your match feed or approve roles by message. If you use Auto Apply on Power, Tsenta can also submit eligible matches within your filters and daily limit.</p>
+        </details>
+        <details>
+          <summary>Can I review changes to my résumé?</summary>
+          <p>Yes. Turn on résumé review to see what Tsenta changed and approve or edit it before the application goes out.</p>
+        </details>
+        <details>
+          <summary>Where does Tsenta submit applications?</summary>
+          <p>Tsenta submits through supported employer career sites. You can add a job link to check whether Tsenta supports that application.</p>
+        </details>
+        <details>
+          <summary>What counts toward my application allowance?</summary>
+          <p>Successful submissions use your allowance. Skipped and failed applications don’t count.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="page-section closing-section" aria-labelledby="closing-title">
+      <h2 id="closing-title">Your next move starts here.</h2>
+      <a class="start" href="https://dashboard.tsenta.com/">Get started free <span class="arrow" aria-hidden="true"></span></a>
+      <p class="offer">25 free applications <span>·</span> No card required</p>
+    </section>
+  </main>
+  <footer class="site-footer page-section">
+    <a class="wordmark" href="https://tsenta.com/" aria-label="Tsenta home"><img src="/tsenta-assets/marks/tsenta.png" width="50" height="50" alt="">Tsenta</a>
+    <nav aria-label="Footer">
+      <a href="#how-it-works">How it works</a>
+      <a href="#plans">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://tsenta.com/privacy">Privacy</a>
+    </nav>
+  </footer>
+</body>
+</html>
