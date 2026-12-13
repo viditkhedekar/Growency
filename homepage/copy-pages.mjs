@@ -1,4 +1,4 @@
-import { cp, readdir } from 'node:fs/promises';
+import { cp, readdir, rename } from 'node:fs/promises';
 import { basename } from 'node:path';
 
 const root = new URL('../', import.meta.url);
@@ -16,3 +16,6 @@ for (const path of ['assets', 'compare', 'archive', ...rootFiles]) {
     filter: (source) => !basename(source).startsWith('.'),
   });
 }
+
+// Vercel serves lantern.html at /lantern and keeps its assets under /lantern/.
+await rename(new URL('lantern/index.html', dist), new URL('lantern.html', dist));

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121416">
+  <meta name="description" content="Illuminate your next hire. An independent Lantern homepage redesign by Growency.">
+  <meta name="robots" content="noindex">
+  <title>Lantern Homepage Redesign by Growency</title>
+  <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.classList.add("has-script");
+    setTimeout(() => document.querySelector(".title-word:not(.ready)")?.classList.add("fallback"), 1000);
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <main id="main">
+  <div class="scene" tabindex="-1">
+    <picture class="photography" aria-hidden="true">
+      <source media="(max-width: 650px)" srcset="/rooftop-night-mobile.jpg">
+      <img id="rooftop" src="/rooftop-night.jpg" alt="" fetchpriority="high">
+    </picture>
+    <div class="grading" aria-hidden="true"></div>
+    <canvas id="night-sky" aria-hidden="true"></canvas>
+    <div id="sky-drawing-surface" aria-hidden="true"></div>
+    <div id="drawn-stars" aria-hidden="true"></div>
+    <div id="sky-trail" aria-hidden="true"></div>
+    <div id="sky-pattern" aria-hidden="true"></div>
+    <button id="north-star" class="sky-star" type="button" aria-label="Send a shooting star"></button>
+    <button id="west-star" class="sky-star" type="button" aria-label="Reveal a constellation"></button>
+    <button id="moon" type="button" aria-label="Reveal a lunar halo"></button>
+    <div id="moon-halo" aria-hidden="true"></div>
+    <button id="city-signal" type="button" aria-label="Light up the city windows"></button>
+    <div id="city-glimmers" aria-hidden="true"></div>
+    <button id="rooftop-perch" type="button" aria-label="Send the rooftop birds into flight"></button>
+    <div id="rooftop-birds" aria-hidden="true"></div>
+    <header class="hero-bar" aria-label="Site header">
+      <a class="corner-logo" href="%BASE_URL%" aria-label="Lantern redesign home">
+        <img src="/assets/logo.svg" width="152" height="34" alt="Lantern">
+      </a>
+      <nav class="hero-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a class="hero-demo" href="https://lantern-ai.cal.com/sales/30min">Book a demo <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <div id="flame-glow" aria-hidden="true"></div>
+    <div id="beam" aria-hidden="true"><span></span></div>
+    <div id="cursor-glow" aria-hidden="true"></div>
+    <div id="lantern-spill" aria-hidden="true"></div>
+    <img id="stock-lantern" src="/stock-lantern-cutout.png" alt="" aria-hidden="true">
+    <button id="wick" type="button" aria-label="Make the lantern flicker"></button>
+
+
+
+    <div class="title">
+      <a class="yc" href="https://www.ycombinator.com/companies/lantern-ai" aria-label="Lantern AI on Y Combinator"><b aria-hidden="true">Y</b> Backed by Y Combinator</a>
+      <h1 aria-label="Illuminate your next hire.">
+        <span class="title-word">
+          <span class="title-fallback" aria-hidden="true">Illuminate</span>
+          <canvas id="star-title" aria-hidden="true"></canvas>
+        </span>
+        <span class="title-subline">your next hire.</span>
+      </h1>
+    </div>
+
+    <section id="carousel" aria-label="Illustrative candidate portraits">
+      <p id="portrait-instructions" class="sr-only">Focus a lit portrait for example achievements. Press Enter to hold them in view. Use the Down Arrow to focus an achievement, or Escape to dismiss them.</p>
+      <div id="wall" role="group" aria-label="Lit portraits" aria-describedby="portrait-instructions"></div>
+      <div id="evidence" class="evidence" aria-hidden="true" inert>
+        <div class="thought">
+          <button class="thought-trigger" type="button" aria-expanded="false" aria-controls="thought-1"><strong></strong><span></span></button>
+          <div class="thought-detail" id="thought-1" aria-hidden="true"><div><p></p></div></div>
+        </div>
+        <div class="thought">
+          <button class="thought-trigger" type="button" aria-expanded="false" aria-controls="thought-2"><strong></strong><span></span></button>
+          <div class="thought-detail" id="thought-2" aria-hidden="true"><div><p></p></div></div>
+        </div>
+        <div class="thought">
+          <button class="thought-trigger" type="button" aria-expanded="false" aria-controls="thought-3"><strong></strong><span></span></button>
+          <div class="thought-detail" id="thought-3" aria-hidden="true"><div><p></p></div></div>
+        </div>
+      </div>
+      <span id="announcement" class="sr-only" aria-live="polite"></span>
+    </section>
+
+  </div>
+  <section class="heritage-logoSection heritage-scope" aria-label="Organizations working with Lantern"><p>TRUSTED BY TEAMS AT</p><div class="heritage-logoViewport"><div class="heritage-logoTrack"><div class="heritage-logoRun"><div class="heritage-logoCell"><img alt="Baker McKenzie" src="/assets/clients/baker-mckenzie.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="Crypto.com" src="/assets/clients/crypto-com.svg" width="160" height="54" decoding="async" loading="eager" data-soft=""></div><div class="heritage-logoCell"><img alt="HKSTP" src="/assets/clients/hkstp.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="Hyatt" src="/assets/clients/hyatt.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="HAECO" src="/assets/clients/haeco.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="Sino Group" src="/assets/clients/sino-group.svg" width="160" height="54" decoding="async" loading="eager" data-soft=""></div><div class="heritage-logoCell"><img alt="Hang Lung" src="/assets/clients/hang-lung.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="Gammon" src="/assets/clients/gammon.png" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><span class="primecredit-wordmark"><img alt="PrimeCredit" src="/assets/clients/primecredit.png" width="160" height="54" decoding="async" loading="eager"></span></div><div class="heritage-logoCell"><img alt="Nan Fung" src="/assets/clients/nan-fung.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="InsForge" src="/assets/clients/insforge.svg" width="160" height="54" decoding="async" loading="eager"></div></div><div class="heritage-logoRun" aria-hidden="true"><div class="heritage-logoCell"><img alt="" src="/assets/clients/baker-mckenzie.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="" src="/assets/clients/crypto-com.svg" width="160" height="54" decoding="async" loading="eager" data-soft=""></div><div class="heritage-logoCell"><img alt="" src="/assets/clients/hkstp.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="" src="/assets/clients/hyatt.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="" src="/assets/clients/haeco.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="" src="/assets/clients/sino-group.svg" width="160" height="54" decoding="async" loading="eager" data-soft=""></div><div class="heritage-logoCell"><img alt="" src="/assets/clients/hang-lung.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="" src="/assets/clients/gammon.png" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><span class="primecredit-wordmark"><img alt="" src="/assets/clients/primecredit.png" width="160" height="54" decoding="async" loading="eager"></span></div><div class="heritage-logoCell"><img alt="" src="/assets/clients/nan-fung.svg" width="160" height="54" decoding="async" loading="eager"></div><div class="heritage-logoCell"><img alt="" src="/assets/clients/insforge.svg" width="160" height="54" decoding="async" loading="eager"></div></div></div></div></section>
+  <div class="lantern-continuation"><!-- LANTERN_CONTINUATION --></div>
+  </main>
+  <footer class="photo-credit">
+    Independent design concept by <a href="https://www.trygrowency.com/">Growency</a>. Lantern photograph by <a href="https://commons.wikimedia.org/wiki/File:Hurricane_lamp_in_dark.jpg">Anton Croos</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Background removed and color-graded.
+  </footer>
+</body>
+</html>

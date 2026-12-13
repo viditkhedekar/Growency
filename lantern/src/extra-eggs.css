@@ -1,0 +1,116 @@
+.corner-logo { position: relative; }
+.corner-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: url("/assets/logo.svg") center / contain no-repeat;
+  background: linear-gradient(112deg, #ffe5c300 41%, #ffe5c3d9 50%, #ffe5c300 59%) 100% center / 270% 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.corner-logo:is(:hover, :focus-visible)::after { animation: wordmark-glint 1120ms cubic-bezier(.21,.58,.25,1) both; }
+@keyframes wordmark-glint {
+  0% { background-position: 100% center; opacity: 0; }
+  23% { opacity: .82; }
+  81% { opacity: .74; }
+  100% { background-position: 0 center; opacity: 0; }
+}
+
+#sky-drawing-surface {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 46%;
+  touch-action: pan-y pinch-zoom;
+}
+
+#drawn-stars, #rooftop-birds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#drawn-stars i { position: absolute; display: block; }
+.drawn-star {
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  background: #f1eaff;
+  box-shadow: 0 0 6px 1px #b0bfff9e, 0 0 13px 2px #b2c1ff45;
+}
+.drawn-link {
+  height: 1px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #acb8ec39, #c1c9f597);
+}
+
+#rooftop-perch {
+  position: absolute;
+  z-index: 6;
+  right: max(6%, calc(var(--wall-gutter) + 2%));
+  bottom: 11.5%;
+  display: grid;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+#rooftop-perch::before {
+  content: "";
+  width: 11px;
+  height: 6px;
+  border-top: 1px solid #dfbf9c9c;
+  border-radius: 80% 50% 0 0;
+  transform: rotate(-13deg);
+  box-shadow: 0 -3px 9px #f9b67325;
+}
+
+.rooftop-bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 23px;
+  height: 12px;
+  opacity: 0;
+  transform-origin: center;
+}
+.rooftop-bird::before, .rooftop-bird::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 13px;
+  height: 8px;
+  border-top: 2px solid #10111c;
+  border-radius: 77% 69% 0 0;
+  filter: drop-shadow(0 -1px 0 #b5aacb39);
+}
+.rooftop-bird::before {
+  right: 50%;
+  transform-origin: right center;
+  animation: wing-left var(--beat) ease-in-out infinite alternate paused;
+}
+.rooftop-bird::after {
+  left: 50%;
+  transform-origin: left center;
+  animation: wing-right var(--beat) ease-in-out infinite alternate paused;
+}
+#rooftop-birds.flying .rooftop-bird::before,
+#rooftop-birds.flying .rooftop-bird::after { animation-play-state: running; }
+@keyframes wing-left { from { transform: rotate(31deg); } to { transform: rotate(-37deg); } }
+@keyframes wing-right { from { transform: rotate(-31deg); } to { transform: rotate(37deg); } }
+
+@media (max-width: 650px) {
+  #rooftop-perch { right: 4%; bottom: 12%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner-logo:is(:hover, :focus-visible)::after,
+  .rooftop-bird::before, .rooftop-bird::after { animation: none; }
+}

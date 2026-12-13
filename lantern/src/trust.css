@@ -1,0 +1,47 @@
+/* Lantern homepage trust strip, including its original responsive marquee rules. */
+.heritage-logoSection{--line:#ffffff17;--faint:#858589;background:#0b0b0c}
+.heritage-logoSection{border-bottom:1px solid var(--line);grid-template-columns:180px 1fr;display:grid}
+.heritage-logoSection>p{border-right:1px solid var(--line);color:var(--faint);letter-spacing:.15em;align-items:center;margin:0;padding:24px 30px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10px;line-height:1.6;display:flex}
+.heritage-logoViewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#0000,#000 80px calc(100% - 80px),#0000);mask-image:linear-gradient(90deg,#0000,#000 80px calc(100% - 80px),#0000)}
+.heritage-logoTrack{width:max-content;animation:44s linear infinite heritage-logoScroll;display:flex}
+.heritage-logoViewport:hover .heritage-logoTrack{animation-play-state:paused}
+.heritage-logoRun{flex:none;display:flex}
+.heritage-logoCell{border-right:1px solid var(--line);flex:none;justify-content:center;align-items:center;width:186px;min-height:120px;padding:26px 20px;display:flex}
+@keyframes heritage-logoScroll{0%{transform:translate(0)}to{transform:translateX(var(--logo-run-end,-50%))}}
+.heritage-logoCell img{object-fit:contain;filter:grayscale()brightness(0)invert();opacity:.52;width:auto;max-width:112px;height:auto;max-height:34px}
+.heritage-logoCell img[data-soft]{filter:grayscale()invert()brightness(1.25);opacity:.62}
+@media (max-width:900px){
+.heritage-logoSection{grid-template-columns:1fr}
+.heritage-logoSection>p{border-right:0;border-bottom:1px solid var(--line);min-height:58px}
+}
+@media (max-width:680px){
+.heritage-logoCell{width:150px;min-height:102px;padding:22px 16px}
+.heritage-logoTrack{animation-duration:30s}
+.heritage-logoViewport{-webkit-mask-image:linear-gradient(90deg,#0000,#000 40px calc(100% - 40px),#0000);mask-image:linear-gradient(90deg,#0000,#000 40px calc(100% - 40px),#0000)}
+}
+@media (prefers-reduced-motion:reduce){
+.heritage-logoTrack{animation:none!important;transform:none!important}
+}
+.heritage-logoSection{background:#0b0b0c}
+.heritage-logoTrack{animation-duration:70s}
+.heritage-logoCell img{opacity:.7;max-width:128px;max-height:42px}
+.heritage-logoCell img[data-soft]{opacity:.7}
+@media(max-width:599px){
+.heritage-logoCell img{max-width:116px;max-height:40px}
+.heritage-logoSection>p{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+.heritage-logoTrack{width:100%}
+.heritage-logoViewport{mask-image:none;-webkit-mask-image:none}
+.heritage-logoRun{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.heritage-logoRun[aria-hidden]{display:none}
+.heritage-logoCell{width:auto;border-bottom:1px solid var(--line)}
+}
+.heritage-logoCell img[src$="primecredit.png"]{filter:grayscale(1) invert(1);mix-blend-mode:screen;max-height:68px;opacity:.78}
+.heritage-logoCell img[src$="hang-lung.svg"]{max-width:146px;max-height:54px}
+.heritage-logoCell .primecredit-wordmark{display:block;position:relative;width:128px;height:23px;overflow:hidden;mix-blend-mode:screen}
+.heritage-logoCell .primecredit-wordmark img{position:absolute;width:166px;height:166px;max-width:none;max-height:none;left:-19px;top:-123px;filter:grayscale(1) invert(1);mix-blend-mode:normal;opacity:.84}
+.heritage-logoCell .primecredit-wordmark{flex:none}
+body.p3 .heritage-logoSection{background:#0b0b0c}
+
+.heritage-logoViewport{min-width:0}

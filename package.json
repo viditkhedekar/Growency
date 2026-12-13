@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node homepage/copy-pages.mjs",
+    "build": "tsc && vite build && npm run build:lantern && node homepage/copy-pages.mjs",
+    "build:lantern": "vite build lantern --base /lantern/ --outDir ../dist/lantern --emptyOutDir",
     "preview": "vite preview"
   },
   "repository": {

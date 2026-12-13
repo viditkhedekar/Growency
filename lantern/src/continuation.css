@@ -1,0 +1,232 @@
+/* The live Lantern page below the logo strip. Selectors are scoped to this part of the site. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+.lantern-continuation {
+  --line: #ffffff17;
+  --gutter: clamp(20px, 5.55vw, 80px);
+  color: #0a2540;
+  color-scheme: light;
+  font: 400 16px/1.6 Inter, system-ui, sans-serif;
+}
+.lantern-continuation :where(h2,h3,p) { margin: 0; }
+.lantern-continuation img, .lantern-continuation svg { display: block; }
+.lantern-continuation a { text-decoration: none; }
+.lantern-continuation button { font: inherit; }
+.lantern-continuation :where(a,button,summary):focus-visible { outline: 2px solid #bc654a; outline-offset: 3px; }
+
+
+.lantern-continuation .container{width:min(calc(100% - var(--gutter)*2),1280px);margin-inline:auto;min-width:0}.lantern-continuation .capabilities{border-block:1px solid var(--line)}.lantern-continuation .capability-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.lantern-continuation .capability{position:relative;padding:30px 24px;display:flex;flex-direction:column;gap:36px;border-left:1px solid var(--line);transition:background .2s}.lantern-continuation .capability:last-child{border-right:1px solid var(--line)}.lantern-continuation .capability:hover{background:#ffffff05}.lantern-continuation .capability svg{width:22px;height:22px}.lantern-continuation .capability h3{font-size:16px;font-weight:500;line-height:1.4;margin-bottom:8px}.lantern-continuation .capability p{font-size:13px;line-height:1.55;color:var(--muted)}.lantern-continuation .capability-arrow{display:none}
+@media(max-width:1199px){.lantern-continuation .capability{padding:26px 18px}}
+@media(max-width:899px){.lantern-continuation .capability-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.lantern-continuation .capability{grid-column:span 2;border-bottom:1px solid var(--line);gap:20px;min-height:180px}.lantern-continuation .capability:nth-child(4),.lantern-continuation .capability:nth-child(5){grid-column:span 3;min-height:160px;border-bottom:0}.lantern-continuation .capability:nth-child(3){border-right:1px solid var(--line)}}
+@media(max-width:599px){.lantern-continuation .capability-grid{display:flex;flex-direction:column}.lantern-continuation .capability{display:grid;grid-template-columns:24px minmax(0,1fr) 16px;gap:18px;min-height:0!important;padding:20px 0;border:0!important;border-bottom:1px solid var(--line)!important;align-items:start}.lantern-continuation .capability:last-child{border-bottom:0!important}.lantern-continuation .capability svg{margin-top:3px}.lantern-continuation .capability-arrow{display:block;color:#888}.lantern-continuation .capability h3{margin-bottom:4px;font-size:16px}.lantern-continuation .capability p{font-size:13px}}
+
+/* Keep platform navigation available throughout every page. */
+
+.lantern-continuation .capability-arrow:empty{display:none}
+
+/* Imported Lantern sections keep their own tokens and typography. */
+/* Native video backgrounds, loaded only as they approach the viewport. */
+
+
+/* Show the authentic English wordmark, excluding the Chinese lockup above it. */
+
+/* Milestone announcement: text-only, with no additional network requests. */
+
+
+
+/* Platform 3.0: the Daylight design. Dark hero and header, light body,
+   product moments as fixed-size "fit" panels that scale to the viewport. */
+
+.lantern-continuation{background:#fff;color:#0a2540;color-scheme:light;font-family:Inter,system-ui,sans-serif}
+.lantern-continuation{display:block}
+.lantern-continuation .ln-header{color-scheme:dark}
+.lantern-continuation ::selection{background:#ec754a;color:#fff}
+
+/* Sections */
+.lantern-continuation .p3-section{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(56px,7.6vw,var(--pt,112px));padding-bottom:clamp(56px,7.6vw,var(--pb,120px))}
+.lantern-continuation .p3-section.p3-dark{color:#fff}
+.lantern-continuation .p3-container{position:relative;z-index:1;width:min(1160px,calc(100% - var(--p3-gutter,clamp(20px,5.55vw,80px))*2));margin-inline:auto;display:flex;flex-direction:column;gap:var(--gap,40px);min-width:0}
+.lantern-continuation .p3-deco{position:absolute;pointer-events:none;z-index:0}
+
+/* Layout primitives mirrored from the Paper frames */
+.lantern-continuation .p3-row{display:flex;flex-wrap:wrap;min-width:0}
+.lantern-continuation .p3-inline{display:flex;flex-wrap:nowrap;min-width:0}
+.lantern-continuation .p3-col{display:flex;flex-direction:column;min-width:0}
+.lantern-continuation .p3-block{min-width:0}
+.lantern-continuation .p3-img{display:block;flex:0 0 auto}
+
+/* Type: tiers scale with the viewport; small text keeps its authored size */
+.lantern-continuation .p3-text{margin:0;overflow-wrap:anywhere}
+.lantern-continuation h1.p3-text,.lantern-continuation h2.p3-text,.lantern-continuation h3.p3-text{text-wrap:balance;font-weight:inherit;letter-spacing:inherit}
+.lantern-continuation .p3-t-hero{font-size:clamp(38px,4.3vw,60px);line-height:1.07;font-weight:300;letter-spacing:-.02em}
+.lantern-continuation .p3-t-h2{font-size:clamp(30px,3.4vw,48px);line-height:1.1;font-weight:300;letter-spacing:-.02em}
+.lantern-continuation .p3-t-h3{font-size:clamp(23px,2.1vw,30px);line-height:1.27;font-weight:400;letter-spacing:-.01em}
+.lantern-continuation .p3-t-lead{font-size:clamp(16px,1.3vw,18px);line-height:1.56}
+.lantern-continuation .p3-t-body{font-size:clamp(15px,1.2vw,17px);line-height:1.6}
+.lantern-continuation .p3-mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* Buttons: the new design uses pills; keep the header's square demo button as is */
+.lantern-continuation .p3-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px/18px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s;box-sizing:border-box}
+.lantern-continuation .p3-btn:hover{transform:translateY(-1px)}
+.lantern-continuation a.p3-btn[href^="https://lantern-ai.cal.com/"]{border-radius:999px;background:#ec754a;color:#fff;border:0}
+.lantern-continuation a.p3-btn[href^="https://lantern-ai.cal.com/"]:hover{background:#d46139;color:#fff}
+
+/* Fixed-size product moments */
+.lantern-continuation .p3-fit{position:relative;overflow:hidden;width:100%;max-width:calc(var(--w,1160)*1px);min-width:0;aspect-ratio:var(--w,1160)/var(--h,520)}
+.lantern-continuation .p3-fit>.p3-art{position:absolute;left:0;top:0;transform-origin:0 0;flex-shrink:0}
+.lantern-continuation .p3-fit.is-panning{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.lantern-continuation .p3-fit .p3-fit-spacer{pointer-events:none}
+.lantern-continuation .p3-art,.lantern-continuation .p3-art *{box-sizing:border-box}
+.lantern-continuation .p3-art img{display:block}
+
+/* Hero (product pages) */
+.lantern-continuation .p3-r-hero{background:#0b0b0c;color:#fff;padding-top:clamp(40px,4vw,var(--pt,56px))}
+.lantern-continuation .p3-r-hero .p3-hero-row{align-items:center}
+.lantern-continuation .p3-r-hero .p3-fit{margin-inline:auto}
+@media(max-width:1099px){.lantern-continuation .p3-r-hero .p3-hero-row{gap:40px}.lantern-continuation .p3-r-hero .p3-hero-row>.p3-col{flex-basis:100%}.lantern-continuation .p3-r-hero .p3-hero-row>.p3-fit{flex-basis:100%}}
+
+/* Agent switcher (homepage) */
+.lantern-continuation .p3-tabs{position:relative;display:flex;gap:4px;padding:6px;border-radius:999px;background:#eef1f5;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lantern-continuation .p3-tabs::-webkit-scrollbar{display:none}
+.lantern-continuation .p3-tab{flex:1 1 0;min-width:max-content;border:0;background:transparent;border-radius:999px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font:500 14px/18px Inter,system-ui,sans-serif;color:#425466;transition:background .25s,color .25s,box-shadow .25s}
+.lantern-continuation .p3-tab svg{width:16px;height:16px;flex:0 0 16px}
+.lantern-continuation .p3-tab[aria-selected=true]{background:#fff;color:#0a2540;box-shadow:0 2px 6px rgba(10,37,64,.12),0 8px 20px -12px rgba(10,37,64,.3)}
+.lantern-continuation .p3-tab[aria-selected=true] svg *{stroke:#ec754a}
+.lantern-continuation .p3-tab:focus-visible{outline:2px solid #ec754a;outline-offset:2px}
+.lantern-continuation .p3-tabs-progress{height:3px;border-radius:2px;background:#e3e8ee;overflow:hidden}
+.lantern-continuation .p3-tabs-progress::after{content:'';display:block;height:100%;width:var(--p3-progress,20%);background:linear-gradient(90deg,#ec754a,#4f7fe6);transition:width .5s ease}
+.lantern-continuation .p3-showcases{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.lantern-continuation .p3-showcase{min-width:0;max-width:100%}
+.lantern-continuation .p3-showcase[hidden]{display:none}
+
+/* Closing ribbon */
+.lantern-continuation .p3-r-closing{overflow:hidden}
+.lantern-continuation .p3-r-closing .p3-t-hero{font-size:clamp(32px,3.9vw,56px);line-height:1.11}
+.lantern-continuation .p3-r-closing > .p3-container > .p3-row{justify-content:center;max-width:100%}
+.lantern-continuation .p3-r-closing .p3-spacer{height:clamp(120px,22vw,300px)}
+
+/* Trust and misc */
+.lantern-continuation .p3-link-pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid #e3e8ee;border-radius:999px;background:#fff;box-shadow:0 10px 24px -18px rgba(50,50,93,.3);color:#0a2540;font:600 14px/18px Inter,system-ui,sans-serif;text-decoration:none}
+.lantern-continuation .p3-link-pill:hover{background:#f6f9fc}
+.lantern-continuation .p3-chevron-link{text-decoration:none}
+.lantern-continuation .p3-chevron-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Mobile rhythm */
+@media(max-width:899px){
+  .lantern-continuation .p3-container{--gap:min(var(--gap,40px),32px)}
+  .lantern-continuation .p3-row{gap:min(var(--p3-row-gap,24px),20px)}
+  .lantern-continuation .p3-t-hero{letter-spacing:-.025em}
+}
+@media(max-width:599px){
+  .lantern-continuation .p3-row>.p3-col,.lantern-continuation .p3-row>.p3-block{flex-basis:100%}
+  .lantern-continuation .p3-divider{border-left:0!important;border-right:0!important;padding-left:0!important;padding-right:0!important}
+}
+@media(prefers-reduced-motion:reduce){.lantern-continuation .p3-tabs-progress::after,.lantern-continuation .p3-tab,.lantern-continuation .p3-btn{transition:none}}
+
+/* Sections kept from the previous dark site keep their dark context on the light page */
+.lantern-continuation .hero,.lantern-continuation .hero-with-film{background:#0b0b0c;color:#fafafa;color-scheme:dark}
+.lantern-continuation .hero .secondary{color:#fafafa}
+.lantern-continuation .capabilities{background:#0b0b0c;color:#fafafa;border-block:1px solid #ffffff17}
+.lantern-continuation .capability h3{color:#fafafa}
+.lantern-continuation .capability p{color:#a1a1a6}
+.lantern-continuation .capability .tile-more{color:#f0a37f}
+.lantern-continuation .heritage-logoSection{background:#0b0b0c}
+
+/* Feature rows: panel beside copy, stacked on narrow screens */
+.lantern-continuation .p3-container.p3-feature-row{flex-direction:row;align-items:center;gap:var(--gap,56px)}
+.lantern-continuation .p3-container.p3-feature-row>.p3-col{align-self:center}
+@media(max-width:999px){.lantern-continuation .p3-container.p3-feature-row{flex-direction:column;align-items:stretch}.lantern-continuation .p3-container.p3-feature-row>.p3-fit{flex-basis:auto;max-width:calc(var(--w,704)*1px);margin-inline:auto}.lantern-continuation .p3-container.p3-feature-row>.p3-col{max-width:none}}
+
+/* Inline "›" links keep their text styling even when they point at the demo booking */
+.lantern-continuation a.p3-chevron-link,.lantern-continuation a.p3-chevron-link:hover{background:transparent;color:inherit;border:0;padding:0;border-radius:0}
+
+/* Panned panels: scroll range equals the scaled artwork, with a visible swipe cue (Codex QA) */
+.lantern-continuation .p3-fit-canvas{position:relative;overflow:hidden;flex:none}
+.lantern-continuation .p3-fit-canvas>.p3-art{position:absolute!important;left:0!important;top:0!important;transform-origin:0 0}
+.lantern-continuation .p3-pan-hint{position:sticky;left:0;display:flex;align-items:center;justify-content:center;height:28px;box-sizing:border-box;font:500 12px/16px Inter,system-ui,sans-serif;color:inherit;opacity:.8;pointer-events:none}
+.lantern-continuation .p3-fit.is-panning:focus-visible{outline:2px solid #ec754a;outline-offset:3px}
+
+/* Paper footer */
+.lantern-continuation footer.p3-r-footer{border-top:1px solid #e3e8ee;background:#fff}
+.lantern-continuation footer.p3-r-footer a.p3-footer-link{text-decoration:none}
+.lantern-continuation footer.p3-r-footer a.p3-footer-link:hover{color:#ec754a}
+.lantern-continuation footer.p3-r-footer .p3-text a{text-decoration:none}
+.lantern-continuation footer.p3-r-footer .p3-text a:hover{color:#ec754a}
+
+/* Worked example + FAQ block (AEO). The FAQ follows the Paper "FAQ" frame:
+   label and heading on the left, a plus/minus accordion on the right. */
+.lantern-continuation .platform-answers{background:#fff;color:#0a2540;border-top:1px solid #e3e8ee;padding:clamp(56px,7.2vw,104px) 0 clamp(56px,8.3vw,120px);font-family:Inter,system-ui,sans-serif}
+.lantern-continuation .platform-answers-inner{width:min(1160px,calc(100% - clamp(20px,5.55vw,80px)*2));margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(40px,5.5vw,80px);align-items:start}
+.lantern-continuation .platform-answers .platform-answers-label{margin:0 0 18px;font:500 14px/18px Inter,system-ui,sans-serif;color:#4f7fe6}
+.lantern-continuation .platform-answers .platform-worked-example .platform-answers-label{color:#ec754a}
+.lantern-continuation .platform-answers h2{margin:0;font-size:clamp(30px,2.8vw,40px);font-weight:300;line-height:1.15;letter-spacing:-.02em;color:#0a2540;text-wrap:balance}
+.lantern-continuation .platform-answers p,.lantern-continuation .platform-answers li{margin:0;font-size:16px;line-height:25px;color:#425466}
+
+/* Worked example (product pages) */
+.lantern-continuation .platform-worked-example>h2+p{margin-top:24px;max-width:620px}
+.lantern-continuation .platform-answers ol{margin:22px 0 0;padding-left:24px;max-width:620px}
+.lantern-continuation .platform-answers li{padding:0 0 12px 6px}
+.lantern-continuation .platform-answers li::marker{color:#ec754a;font-weight:500}
+.lantern-continuation .platform-answers .platform-example-review{margin-top:14px;padding:18px 22px;border-radius:12px;background:#f6f9fc;color:#0a2540;max-width:620px}
+.lantern-continuation .platform-answers .platform-example-note{margin-top:12px;font-size:13px;line-height:18px;color:#697386}
+
+/* FAQ accordion */
+.lantern-continuation .platform-faq-head{margin-bottom:10px}
+.lantern-continuation .platform-faq-list{min-width:0}
+.lantern-continuation .platform-faq details{border-bottom:1px solid #e3e8ee}
+.lantern-continuation .platform-faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:25px 0;cursor:pointer;list-style:none;font:500 19px/26px Inter,system-ui,sans-serif;color:#0a2540;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.lantern-continuation .platform-faq summary::-webkit-details-marker{display:none}
+.lantern-continuation .platform-faq summary::marker{content:''}
+.lantern-continuation .platform-faq-q{min-width:0;text-wrap:pretty}
+.lantern-continuation .platform-faq-toggle{flex:0 0 16px;width:16px;height:16px;color:#697386;transition:color .2s}
+.lantern-continuation .platform-faq summary:hover .platform-faq-toggle{color:#0a2540}
+.lantern-continuation .platform-faq-toggle svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.lantern-continuation .platform-faq-toggle .v{transform-origin:center;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.lantern-continuation .platform-faq details[open] .platform-faq-toggle .v{transform:scaleY(0)}
+.lantern-continuation .platform-faq details>p{margin-top:-13px;padding-bottom:28px;max-width:620px}
+.lantern-continuation .platform-faq details[open]>p{animation:platform-faq-in .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes platform-faq-in{from{opacity:0;transform:translateY(-4px)}}
+
+/* Links under the product-page questions */
+.lantern-continuation .platform-answers .platform-answers-links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin:32px 0 0}
+.lantern-continuation .platform-answers-links a{color:#0a2540;font-weight:500;text-decoration:underline;text-decoration-color:#c7d0dc;text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+.lantern-continuation .platform-answers-links a:hover{color:#ec754a;text-decoration-color:#ec754a}
+.lantern-continuation .platform-answers-links a[href^="https://lantern-ai.cal.com/"]{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#ec754a;color:#fff;font:600 15px/18px Inter,system-ui,sans-serif;text-decoration:none;transition:background .2s,transform .2s}
+.lantern-continuation .platform-answers-links a[href^="https://lantern-ai.cal.com/"]:hover{background:#d46139;color:#fff;transform:translateY(-1px)}
+
+/* Homepage: the FAQ alone, laid out as the Paper frame (380px head beside the list) */
+.lantern-continuation .platform-answers--faq-only .platform-answers-inner{display:block}
+.lantern-continuation .platform-answers--faq-only .platform-faq{display:grid;grid-template-columns:380px minmax(0,1fr);gap:40px 80px;align-items:start}
+.lantern-continuation .platform-answers--faq-only .platform-faq-head{margin:0}
+
+.lantern-continuation .platform-faq summary:focus-visible,.lantern-continuation .platform-answers a:focus-visible,.lantern-continuation .yc:focus-visible,.lantern-continuation .heritage-ycSignatureTop:focus-visible{outline:2px solid #ec754a;outline-offset:4px;border-radius:4px}
+
+@media(max-width:1099px){.lantern-continuation .platform-answers--faq-only .platform-faq{grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:32px 56px}}
+@media(max-width:899px){
+  .lantern-continuation .platform-answers-inner{grid-template-columns:minmax(0,1fr);gap:48px}
+  .lantern-continuation .platform-answers--faq-only .platform-faq{grid-template-columns:minmax(0,1fr);gap:24px}
+  .lantern-continuation .platform-faq summary{padding:20px 0;font-size:17px;line-height:24px}
+  .lantern-continuation .platform-faq details>p{margin-top:-8px;padding-bottom:22px}
+}
+@media(prefers-reduced-motion:reduce){.lantern-continuation .platform-faq-toggle .v,.lantern-continuation .platform-faq summary,.lantern-continuation .platform-faq-toggle,.lantern-continuation .platform-answers-links a{transition:none}.lantern-continuation .platform-faq details[open]>p{animation:none}}
+
+
+/* Subtle warm neutrals connect the daylight sections with the dusk hero. */
+.lantern-continuation > .p3-section[style^="background-color: rgb(255, 255, 255)"],
+.lantern-continuation > .platform-answers { background-color: #fcfaf8 !important; }
+.lantern-continuation > .p3-r-why { background-color: #f5f4f4 !important; }
+.lantern-continuation .capabilities { background-color: #101117; }
+.lantern-continuation > [id] { scroll-margin-top: 16px; }
+.lantern-continuation .tile-more { font-size: 13px; }
+.lantern-continuation .capability h3 { margin-bottom: 4px; }
+.lantern-continuation .capability p { margin-bottom: 7px; }
