@@ -24,13 +24,31 @@
 
 body {
   margin: 0;
-  background:
-    url("./irregular-hatch.png"),
-    radial-gradient(ellipse at 76% 420px, #ece9f0, transparent 740px),
-    #faf8f4;
+  isolation: isolate;
+  background: #f7f6f8;
   color: var(--ink);
   font: 450 1rem/1.5 Aspekta, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(110deg, #fcfbff30, #fff0 70%),
+    url("./satin-folds.jpg") center / cover no-repeat;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  body::before {
+    inset: 50% auto auto 50%;
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
 }
 
 a { color: inherit; }
