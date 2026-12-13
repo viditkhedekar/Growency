@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6fc">
+    <meta name="description" content="Agnost finds failures in production AI agents, tests fixes on past runs, and opens pull requests for your team to review.">
+    <meta name="robots" content="noindex">
+    <title>Agnost AI — Spec redesign by Growency</title>
+    <link rel="preload" href="/agnostspec/aspekta-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/agnostspec/hero.css?v=tube-type-4">
+    <script src="/agnostspec/waterworks.js?v=tube-type-4" defer></script>
+    <script src="/agnostspec/setup.js?v=lilac-3" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/agnostspec" aria-label="Agnost AI home">
+        <img src="/agnostspec/agnost-header-wordmark.png" width="506" height="80" alt="">
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="https://app.agnost.ai/evals?demo=true" target="_blank" rel="noreferrer">Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://docs.agnost.ai" target="_blank" rel="noreferrer">Docs</a>
+        <a href="https://agnost.ai/blog/">Blog</a>
+      </nav>
+      <a class="header-cta" href="#book-demo">Book a demo <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <div class="pipeline" aria-hidden="true"></div>
+      <canvas class="pipeline-motion" aria-hidden="true"></canvas>
+      <section class="intro" aria-labelledby="hero-title">
+        <div class="intro-copy">
+          <a class="yc" href="https://www.ycombinator.com/companies/agnost-ai">
+            <img src="/agnostspec/yc.png" alt="" width="200" height="200">
+            <span>Backed by Y Combinator</span>
+          </a>
+          <h1 id="hero-title">Catch agent
+            <span class="hero-title-word">
+              <span class="hero-title-text">failures</span>
+              <canvas class="hero-title-pipes" width="888" height="226" aria-hidden="true"></canvas>
+              <canvas class="hero-title-spray" width="1168" height="448" aria-hidden="true"></canvas>
+            </span>
+          </h1>
+          <button class="waterworks-control hero-valve-control" type="button" aria-label="Turn the purple valve" title="Turn the valve" hidden></button>
+          <p class="supporting-copy">Agnost turns AI agent failures in production into evals that stay current as your agent changes.</p>
+          <div class="hero-actions">
+            <a class="demo-link" href="https://app.agnost.ai/login?demo=false">Try Agnost <span aria-hidden="true">↗</span></a>
+            <a class="demo-link try-link" href="#book-demo">Book a demo</a>
+          </div>
+          <details class="hero-setup">
+            <summary class="follow-link">Connect with your coding agent</summary>
+            <div class="hero-agent-links">
+              <a href="#about" data-agent-tab="tab-claude">Claude Code</a>
+              <a href="#about" data-agent-tab="tab-codex">Codex</a>
+              <a href="#about" data-agent-tab="tab-cursor">Cursor</a>
+            </div>
+          </details>
+        </div>
+        <button class="waterworks-control hero-glass-control" type="button" aria-label="Tap the glass pipe" title="Tap the glass" hidden></button>
+        <p class="sr-only" role="status" id="waterworks-feedback"></p>
+      </section>
+
+      <section class="production-demo" aria-label="Illustrative agent monitoring demo">
+        <div class="demo-stages">
+          <article>
+            <h2><span>01</span> In production</h2>
+            <p><strong>Refund issued too early</strong><br>The agent refunded $24 after a 10-minute delay. The policy requires 45.</p>
+          </article>
+          <article>
+            <h2><span>02</span> Across your traffic</h2>
+            <p><strong>Refund policy check</strong><br>Agnost finds 23 more early refunds and adds a live check for them.</p>
+          </article>
+          <article>
+            <h2><span>03</span> Before you ship</h2>
+            <p><strong>Pull request check</strong><br>Run the refund cases against the proposed change before merging it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="site-section workflow" id="signal-to-fix" aria-labelledby="workflow-title">
+        <div class="section-shell">
+          <div class="section-intro">
+            <p class="section-label">How it works</p>
+            <h2 id="workflow-title">Put your production traces to work.</h2>
+            <p>Use the conversations your agent already handles to build checks for production, experiments and CI.</p>
+          </div>
+          <div class="workflow-grid">
+            <article class="product-step">
+              <div class="step-copy">
+                <p class="step-label"><span>01</span> Trace</p>
+                <h3>Start with real agent runs.</h3>
+                <ul><li>Send traces through OpenTelemetry.</li><li>Import traces from Langfuse or Braintrust.</li><li>Inspect the messages and tool calls in each run.</li></ul>
+              </div>
+              <a class="product-screen" href="https://agnost.ai/product-screens/trace-setup-search-light-1600.webp" aria-label="Open the production traces screenshot">
+                <img src="/agnostspec/site-assets/trace-setup-search-light-800.webp" alt="Agnost shows production traces alongside candidate test cases." width="800" height="800" loading="lazy">
+              </a>
+            </article>
+            <article class="product-step">
+              <div class="step-copy">
+                <p class="step-label"><span>02</span> Online evals</p>
+                <h3>Evaluate live traffic.</h3>
+                <ul><li>Identify recurring failures in production.</li><li>Use a template or describe the check in plain English.</li><li>Inspect the judge’s reasoning on individual traces.</li></ul>
+              </div>
+              <a class="product-screen" href="https://agnost.ai/product-screens/online-evals-search-light-1600.webp" aria-label="Open the online evals screenshot">
+                <img src="/agnostspec/site-assets/online-evals-search-light-800.webp" alt="An online evaluator built from recurring failure patterns in Agnost." width="800" height="800" loading="lazy">
+              </a>
+            </article>
+            <article class="product-step">
+              <div class="step-copy">
+                <p class="step-label"><span>03</span> Offline evals</p>
+                <h3>Build datasets from production failures.</h3>
+                <ul><li>Turn failing conversations into test cases.</li><li>Add existing cases from CSV, JSON or JSONL.</li><li>Compare prompts, models and harnesses against your baseline.</li></ul>
+              </div>
+              <a class="product-screen" href="https://agnost.ai/product-screens/offline-evals-search-light-1600.webp" aria-label="Open the offline evals screenshot">
+                <img src="/agnostspec/site-assets/offline-evals-search-light-800.webp" alt="Agnost compares the pass rates and latency of experiment variants." width="800" height="800" loading="lazy">
+              </a>
+            </article>
+            <article class="product-step">
+              <div class="step-copy">
+                <p class="step-label"><span>04</span> CI check</p>
+                <h3>Catch regressions before release.</h3>
+                <ul><li>Run experiments from GitHub pull requests.</li><li>Set a minimum passing score for changes.</li><li>Review tested fixes proposed by Auto Improve.</li></ul>
+              </div>
+              <a class="product-screen" href="https://agnost.ai/product-screens/ci-check-search-light-1600.webp" aria-label="Open the GitHub CI check screenshot">
+                <img src="/agnostspec/site-assets/ci-check-search-light-800.webp" alt="A failed evaluation check on a GitHub pull request." width="800" height="800" loading="lazy">
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-section capabilities" id="capabilities" aria-labelledby="capabilities-title">
+        <div class="section-shell">
+          <div class="section-intro">
+            <p class="section-label">Eval infrastructure</p>
+            <h2 id="capabilities-title">The eval infra is on us.</h2>
+          </div>
+          <div class="capability-grid">
+            <article>
+              <img src="/agnostspec/site-assets/capability-needs.png" loading="lazy" alt="">
+              <div><h3>Judge models included</h3><p>Run OpenAI and Anthropic judges without supplying your own model keys.</p></div>
+            </article>
+            <article>
+              <img src="/agnostspec/site-assets/capability-questions.png" loading="lazy" alt="">
+              <div><h3>Managed sandboxes</h3><p>Run Python checks and experiments in isolated environments hosted by Agnost.</p></div>
+            </article>
+            <article>
+              <img src="/agnostspec/site-assets/capability-fixes.png" loading="lazy" alt="">
+              <div><h3>A pipeline already wired up</h3><p>Use the same datasets across live checks, experiments and CI.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-section setup" id="about" aria-labelledby="setup-title">
+        <div class="section-shell setup-grid">
+          <div class="section-intro">
+            <p class="section-label">Setup</p>
+            <h2 id="setup-title">Set up in one command.</h2>
+            <p>Use your coding agent to connect Agnost to the project you already have.</p>
+          </div>
+          <div class="commands">
+            <h3>Pick your coding agent</h3>
+            <div class="command-tabs" role="tablist" aria-label="Coding agents">
+              <button type="button" role="tab" id="tab-claude" aria-controls="command-claude" aria-selected="true">Claude Code</button>
+              <button type="button" role="tab" id="tab-codex" aria-controls="command-codex" aria-selected="false" tabindex="-1">Codex</button>
+              <button type="button" role="tab" id="tab-cursor" aria-controls="command-cursor" aria-selected="false" tabindex="-1">Cursor</button>
+            </div>
+            <div role="tabpanel" id="command-claude" aria-labelledby="tab-claude">
+              <div class="command-content">
+                <pre><code>claude mcp add --transport http agnost-ai https://mcp.agnost.ai/mcp &amp;&amp; claude "Integrate Agnost into this project."</code></pre>
+                <button class="copy-command" type="button">Copy command</button>
+              </div>
+            </div>
+            <div role="tabpanel" id="command-codex" aria-labelledby="tab-codex" hidden>
+              <div class="command-content">
+                <pre><code>codex mcp add agnost-ai --url https://mcp.agnost.ai/mcp &amp;&amp; codex mcp login agnost-ai &amp;&amp; codex "Integrate Agnost into this project."</code></pre>
+                <button class="copy-command" type="button">Copy command</button>
+              </div>
+            </div>
+            <div role="tabpanel" id="command-cursor" aria-labelledby="tab-cursor" hidden>
+              <div class="command-content">
+                <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=agnost-ai&amp;config=eyJ1cmwiOiJodHRwczovL21jcC5hZ25vc3QuYWkvbWNwIn0=">Add Agnost to Cursor ↗</a>
+                <pre><code>Integrate Agnost into this project.</code></pre>
+                <button class="copy-command" type="button">Copy prompt</button>
+              </div>
+            </div>
+            <p class="sr-only" role="status" id="copy-status"></p>
+          </div>
+
+          <div class="integrations">
+            <h3>Works with your stack</h3>
+            <div class="integration-grid">
+              <a href="https://docs.agnost.ai/langchain"><img src="/agnostspec/site-assets/langchain.svg" alt="">LangChain / LangGraph</a>
+              <a href="https://docs.agnost.ai/openai-agents"><img src="/agnostspec/site-assets/openai.svg" alt="">OpenAI Agents SDK</a>
+              <a href="https://docs.agnost.ai/crewai"><img src="/agnostspec/site-assets/crewai.svg" alt="">CrewAI</a>
+              <a href="https://docs.agnost.ai/vercel-ai"><img src="/agnostspec/site-assets/vercel.svg" alt="">Vercel AI SDK</a>
+              <a href="https://docs.agnost.ai/pydantic-ai"><img src="/agnostspec/site-assets/pydanticai.svg" alt="">Pydantic AI</a>
+              <a href="https://docs.agnost.ai/mastra"><img src="/agnostspec/site-assets/mastra.svg" alt="">Mastra</a>
+              <a href="https://docs.agnost.ai/openai"><img src="/agnostspec/site-assets/openai.svg" alt="">OpenAI</a>
+              <a href="https://docs.agnost.ai/anthropic"><img src="/agnostspec/site-assets/anthropic.svg" alt="">Anthropic</a>
+            </div>
+            <div class="integration-more">
+              <div><h4>More frameworks</h4><a href="https://docs.agnost.ai/agno">Agno</a><a href="https://docs.agnost.ai/dspy">DSPy</a><a href="https://docs.agnost.ai/voltagent">VoltAgent</a><a href="https://docs.agnost.ai/spectrum-ts">Photon</a></div>
+              <div><h4>Build your own harness</h4><a href="https://docs.agnost.ai/python-conversation">Python</a><a href="https://docs.agnost.ai/typescript-conversation">TypeScript</a><a href="https://docs.agnost.ai/otel">OpenTelemetry</a></div>
+              <div><h4>Import existing traces</h4><a href="https://docs.agnost.ai/import-traces#connect-langfuse">Langfuse</a><a href="https://docs.agnost.ai/import-traces#connect-braintrust">Braintrust</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-section pricing" id="pricing" aria-labelledby="pricing-title">
+        <div class="section-shell">
+          <div class="section-intro">
+            <p class="section-label">Pricing</p>
+            <h2 id="pricing-title">Start free. No keys, no infra.</h2>
+            <p>Hosted judges, sandboxes and experiments are included across plans.</p>
+          </div>
+          <div class="plan-grid">
+            <article class="plan">
+              <h3>Free</h3><p class="plan-price">$0 <small>/mo</small></p>
+              <p>For agents in early production.</p>
+              <ul><li>100,000 events per month</li><li>3 patterns</li><li>10,000 eval runs per month</li><li>30 days of history</li><li>14-day Pro trial</li><li>3 Auto Improve suggestions per month</li></ul>
+              <a class="demo-link try-link" href="https://app.agnost.ai/login?demo=false">Start free</a>
+            </article>
+            <article class="plan plan-pro">
+              <h3>Pro</h3><p class="plan-price">$499 <small>/mo</small></p>
+              <p>For teams running agents at scale.</p>
+              <ul><li>5 million events per month</li><li>25 patterns</li><li>500,000 eval runs per month</li><li>90 days of history</li><li>Unlimited Auto Improve and Ask AI</li><li>Private Slack channel with the founders</li></ul>
+              <a class="demo-link" href="https://app.agnost.ai/login?demo=false">Start Pro</a>
+            </article>
+            <article class="plan">
+              <h3>Enterprise</h3><p class="plan-price">Custom</p>
+              <p>For teams with their own scale and security requirements.</p>
+              <ul><li>Custom events, eval runs, and retention</li><li>Unlimited patterns</li><li>Self-hosting in your VPC</li><li>Custom SLAs and workflows</li></ul>
+              <a class="demo-link try-link" href="#book-demo">Book a demo</a>
+            </article>
+          </div>
+          <div class="plan-includes">
+            <h3>Included on every plan</h3>
+            <ul><li>Hosted judge models</li><li>Isolated sandboxes</li><li>Unlimited datasets and experiments</li><li>Unlimited alerts</li><li>Slack agent</li><li>MCP for your coding agent</li></ul>
+            <a class="section-link" href="https://agnost.ai/pricing/">Compare plans in detail ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-section booking" id="book-demo" aria-labelledby="booking-title">
+        <div class="section-shell booking-card">
+          <div class="section-intro">
+            <p class="section-label">Book a demo</p>
+            <h2 id="booking-title">Bring your agent. Leave with evals.</h2>
+            <p>Meet with Agnost’s CEO to walk through a real failure and get your first checks running.</p>
+            <div class="meeting-details">
+              <ul><li>Walk through the failures you see in production.</li><li>Decide what your first evals should measure.</li><li>Discuss deployment and security requirements.</li></ul>
+              <a class="section-link" href="https://agnost.cal.com/shubham/agnost">Open booking calendar ↗</a>
+            </div>
+          </div>
+          <iframe class="booking-calendar" title="Book a call with Agnost" src="https://agnost.cal.com/shubham/agnost?embed=true&amp;theme=light" loading="lazy"></iframe>
+        </div>
+      </section>
+
+      <section class="site-section faq" id="faq" aria-labelledby="faq-title">
+        <div class="section-shell faq-grid">
+          <div class="section-intro">
+            <p class="section-label">FAQ</p>
+            <h2 id="faq-title">Questions,<br><span>answered.</span></h2>
+            <p>Find out what setup involves and how Agnost runs your evals.</p>
+            <a class="demo-link" href="mailto:founders@agnost.ai">Talk to the CEO</a>
+          </div>
+          <div class="faq-questions">
+            <details><summary>What do I need to send Agnost?</summary><p>Send production traces through OpenTelemetry or import them from Langfuse or Braintrust.</p></details>
+            <details><summary>Can I use my existing test cases?</summary><p>Yes. Import test cases in CSV, JSON, or JSONL and run them alongside datasets built from production.</p></details>
+            <details><summary>How can I tell whether a judge is accurate?</summary><p>Label a set of conversations and compare the evaluator with your reviewers before enabling it on live traffic.</p></details>
+            <details><summary>Why build evals with Agnost instead of in-house?</summary><p>Keeping your own evals current takes work every time the agent changes. Agnost uses recent production failures to propose updates.</p></details>
+            <details><summary>How does this fit with LangSmith, Langfuse, and Braintrust?</summary><p>Agnost writes and updates evals based on production traffic, then opens pull requests for proposed fixes.</p></details>
+            <details><summary>Which models can judge conversations?</summary><p>Agnost includes judge models from OpenAI and Anthropic on every plan.</p></details>
+            <details><summary>What happens to my data?</summary><p>Agnost is SOC 2 compliant, signs DPAs and BAAs, and excludes customer traces from training. Enterprise teams can self-host in their own VPC. <a href="https://trust.agnost.ai">Visit the Trust Center</a>.</p></details>
+          </div>
+        </div>
+      </section>
+      <div class="pipe-terminal" aria-hidden="true"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/agnostspec" aria-label="Agnost AI home"><img src="/agnostspec/agnost-header-wordmark.png" width="506" height="80" alt=""></a>
+          <p>Evaluation and monitoring for AI agents in production.</p>
+          <div class="footer-social"><a href="https://x.com/agnostai">X ↗</a><a href="https://www.linkedin.com/company/agnostai">LinkedIn ↗</a></div>
+        </div>
+        <div><h2>Explore</h2><a href="/agnostspec">Home</a><a href="#pricing">Pricing</a><a href="https://agnost.ai/blog/">Blog</a><a href="https://agnost.ai/brand/">Brand assets</a><a href="#book-demo">Contact</a><a href="https://www.ycombinator.com/companies/agnost-ai">Y Combinator</a></div>
+        <div><h2>Product</h2><a href="https://app.agnost.ai">App</a><a href="https://trust.agnost.ai">Trust Center</a><a href="https://agnost.ai/terms/">Terms</a><a href="https://agnost.ai/privacy-policy/">Privacy</a></div>
+        <div><h2>Platform</h2><a href="https://agnost.ai/ai-observability/">AI observability</a><a href="https://agnost.ai/llm-evaluation/">LLM evaluation</a><a href="https://agnost.ai/ai-agent-monitoring/">Agent monitoring</a><a href="https://agnost.ai/self-improving-ai-agents/">Self-improving agents</a><a href="https://agnost.ai/chatbot-analytics/">Chatbot analytics</a><a href="https://agnost.ai/conversation-analytics/">Conversation analytics</a><a href="https://agnost.ai/enterprise/">Enterprise</a></div>
+        <div><h2>Side projects</h2><a href="https://rageprompt.com">Rageprompt</a><a href="https://improvemyagent.com">Improve My Agent</a><a href="https://catan.fyi">Catan</a><a href="https://www.npmjs.com/package/personal-eval">Personal Eval</a><a href="https://wrapped.agnost.ai">Agnost Wrapped</a><a href="https://leaderboard.agnost.ai">MCP Leaderboard</a></div>
+      </div>
+      <p class="footer-legal">Unofficial design study by <a href="/">Growency</a>.</p>
+    </footer>
+  </body>
+</html>
