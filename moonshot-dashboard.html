@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Moonshot campaign dashboard for views, waitlist signups and paid pre-orders.">
+  <title>Moonshot Campaign Dashboard | Growency</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/moonshot-chrome.css">
+  <link rel="stylesheet" href="/moonshot-dashboard.css">
+  <script src="/moonshot-dashboard.js" type="module"></script>
+</head>
+<body>
+  <header class="growency-header">
+    <div class="growency-bar">
+      <a class="growency-brand" href="/" aria-label="Growency home"><img src="/favicon.svg" alt="" width="22" height="22"> growency</a>
+      <nav class="growency-nav" aria-label="Primary navigation">
+        <a href="/moonshot">Growth plan</a>
+        <a href="/moonshot-dashboard" aria-current="page">Dashboard</a>
+        <a class="growency-action" href="/book">Book a call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="campaign-hero" aria-labelledby="dashboard-title">
+      <div class="campaign-intro">
+        <p class="hero-kicker">Moonshot / Luna</p>
+        <h1 id="dashboard-title">Campaign overview</h1>
+        <p>Track interest from the first page view to a paid pre-order.</p>
+      </div>
+      <div class="goal">
+        <p id="goal-label">Campaign goal · Sample data</p>
+        <div class="goal-count"><strong id="goal-count">0</strong><span> / 300 paid pre-orders</span></div>
+        <progress id="goal-progress" max="300" value="0" aria-label="Progress towards 300 paid pre-orders"></progress>
+        <div class="goal-status"><span id="goal-caption">0 to go</span><span id="goal-percentage">0%</span></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="view-tools">
+        <div class="segmented" aria-label="Data source">
+          <button type="button" data-source="example" aria-pressed="true">Sample data</button>
+          <button type="button" data-source="saved" aria-pressed="false">My data</button>
+        </div>
+        <label class="sr-only" for="period">Date range</label>
+        <select id="period">
+          <option value="7">Last 7 days</option>
+          <option value="14">Last 14 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="all">All recorded dates</option>
+        </select>
+        <label class="sr-only" for="channel">Channel</label>
+        <select id="channel"><option value="">All channels</option></select>
+      </div>
+      <button type="button" id="open-data" class="button primary">Manage data</button>
+    </div>
+    <p id="data-status" class="data-status"></p>
+    <noscript><p class="panel empty">Enable JavaScript to use this dashboard.</p></noscript>
+
+    <section id="empty-state" class="panel empty" hidden>
+      <h2>Add your first campaign numbers</h2>
+      <p>Import a daily CSV or add a row for one channel. Your data stays in this browser.</p>
+      <button type="button" id="empty-add" class="button primary">Manage data</button>
+    </section>
+
+    <div id="metrics" class="kpi-grid" aria-label="Key campaign metrics" hidden></div>
+
+    <div id="insights" class="insights-grid" hidden>
+      <section class="panel trend" aria-labelledby="trend-title">
+        <div class="panel-heading">
+          <div><h2 id="trend-title">Campaign trend</h2><p id="trend-period"></p></div>
+          <div class="segmented chart-tabs" aria-label="Chart metric">
+            <button type="button" data-metric="views" aria-pressed="true">Views</button>
+            <button type="button" data-metric="signups" aria-pressed="false">Signups</button>
+            <button type="button" data-metric="preorders" aria-pressed="false">Pre-orders</button>
+          </div>
+        </div>
+        <div class="chart-area">
+          <canvas id="trend-chart" role="img" aria-label="Campaign trend by day"></canvas>
+          <output id="chart-tooltip" class="chart-tooltip" hidden></output>
+        </div>
+        <details class="daily-details">
+          <summary>View daily numbers</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Date</th><th scope="col">Views</th><th scope="col">Signups</th><th scope="col">Pre-orders</th></tr></thead>
+              <tbody id="daily-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel funnel" aria-labelledby="funnel-title">
+        <div class="panel-heading"><div><h2 id="funnel-title">Waitlist funnel</h2><p>Selected dates and channels</p></div></div>
+        <ol id="funnel-rows"></ol>
+        <p id="funnel-note" class="funnel-note"></p>
+      </section>
+    </div>
+
+    <section id="channels-panel" class="panel channels-panel" aria-labelledby="channels-title" hidden>
+      <div class="panel-heading">
+        <div><h2 id="channels-title">Performance by channel</h2><p>Sort by any metric to see what’s driving results.</p></div>
+        <button type="button" id="export-data" class="button">Export CSV</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="channel">Channel</button></th>
+              <th scope="col"><button type="button" data-sort="views">Views</button></th>
+              <th scope="col"><button type="button" data-sort="signups">Signups</button></th>
+              <th scope="col"><button type="button" data-sort="signupRate">Signup rate</button></th>
+              <th scope="col" aria-sort="descending"><button type="button" data-sort="preorders">Paid pre-orders</button></th>
+              <th scope="col"><button type="button" data-sort="conversion">Waitlist conversion</button></th>
+              <th scope="col"><button type="button" data-sort="costPerOrder">Cost per order</button></th>
+            </tr>
+          </thead>
+          <tbody id="channel-rows"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Cost per order uses recorded spend and paid pre-orders. Waitlist conversion uses signups that eventually ordered, grouped by signup date.</p>
+    </section>
+  </main>
+
+  <footer class="growency-footer">
+    <div class="growency-bar">
+      <a class="growency-brand" href="/" aria-label="Growency home"><img src="/favicon.svg" alt="" width="22" height="22"> growency</a>
+      <nav class="growency-nav" aria-label="Footer navigation">
+        <a href="/moonshot">Moonshot growth plan</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="data-dialog" aria-labelledby="data-title">
+    <div class="dialog-heading">
+      <div><h2 id="data-title">Manage campaign data</h2><p>Use daily totals per channel. Imported numbers stay in this browser.</p></div>
+      <form method="dialog"><button class="button" aria-label="Close data settings">Close</button></form>
+    </div>
+    <section class="data-section" aria-labelledby="import-title">
+      <h3 id="import-title">Import CSV</h3>
+      <p>Use the template below. Importing a date and channel already saved updates that row.</p>
+      <div class="import-actions">
+        <button type="button" id="template" class="button">Download template</button>
+        <label for="csv-input" class="sr-only">Choose a campaign CSV</label>
+        <input id="csv-input" type="file" accept=".csv,text/csv">
+        <button type="button" id="export-saved" class="button" hidden>Export all saved data</button>
+      </div>
+    </section>
+    <form id="entry-form" class="data-section">
+      <h3>Add or update a daily row</h3>
+      <div class="form-grid">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Channel<input name="channel" list="known-channels" required maxlength="60" placeholder="e.g. Creator links"></label>
+        <datalist id="known-channels"></datalist>
+        <label>Landing page views<input name="views" type="number" min="0" step="1" required></label>
+        <label>Waitlist signups<input name="signups" type="number" min="0" step="1" required></label>
+        <label>Paid pre-orders<input name="preorders" type="number" min="0" step="1" required></label>
+        <label>Converted signups <small>Optional</small><input name="converted_signups" type="number" min="0" step="1"></label>
+        <label>Spend (£) <small>Optional</small><input name="spend" type="number" min="0" step=".01"></label>
+      </div>
+      <p>Count paid pre-orders on the order date. For converted signups, update the row for the original signup date and channel once those people order. Leave it blank if unknown. Enter zero if you tracked it and none converted.</p>
+      <button class="button primary">Save row</button>
+    </form>
+    <p id="data-message" role="status"></p>
+  </dialog>
+</body>
+</html>
