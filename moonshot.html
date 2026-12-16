@@ -10,34 +10,36 @@
     body {
       margin: 0;
       color: #000;
-      background: #fff;
-      font: 11pt/1.15 Arial, Helvetica, sans-serif;
+      background: #f8f9fa;
+      font: 11pt/1.3 Arial, Helvetica, sans-serif;
     }
+    main { padding: 24px 16px 40px; }
     .document-page {
-      width: 100%;
       max-width: 210mm;
-      min-height: 297mm;
       margin-inline: auto;
-      padding: 72pt;
+      padding: 36pt 72pt 38pt;
+      border: 1px solid #dadce0;
+      background: #fff;
     }
-    h1, h2, h3 { font-weight: 400; }
+    .document-page + .document-page { margin-top: 12px; }
+    h1, h2, h3 { font-weight: 400; line-height: 1.18; }
     h1 { font-size: 22pt; }
     h2 { font-size: 18pt; }
     h3 { font-size: 14pt; }
     p { overflow-wrap: break-word; }
     .doc-note { font-size: 10pt; text-align: right; }
     ol, ul { margin: 0; padding-left: 36pt; }
-    ul ul { list-style-type: circle; }
+    ul ul { margin-top: 4pt; list-style-type: circle; }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 3pt;
+      margin-top: 7pt;
     }
     .work-column { width: 53%; }
     th, td {
-      padding: 3pt 6pt;
+      padding: 4pt 6pt;
       border: 0.75pt solid #000;
-      line-height: 1.05;
+      line-height: 1.22;
       text-align: left;
       vertical-align: top;
       overflow-wrap: break-word;
@@ -46,7 +48,7 @@
       display: flex;
       justify-content: center;
       gap: 4pt;
-      margin: 0 0 6pt;
+      margin: 8pt 0 6pt;
     }
     .ads img {
       display: block;
@@ -58,17 +60,18 @@
       object-fit: contain;
     }
     @media screen and (max-width: 800px) {
-      .document-page {
-        min-height: 0;
-        padding: 30px clamp(20px, 6vw, 48px);
-      }
+      main { padding: 10px 8px 24px; }
+      .document-page { padding: 24px clamp(16px, 5vw, 38px) 26px; }
+      .document-page + .document-page { margin-top: 8px; }
       h1 { font-size: clamp(24px, 5vw, 22pt); }
       ol, ul { padding-left: 24px; }
     }
     @page { size: A4; margin: 72pt; }
     @media print {
-      .document-page { min-height: 0; max-width: none; padding: 0; }
-      .document-page + .document-page { break-before: page; }
+      body { background: #fff; }
+      main { padding: 0; }
+      .document-page { max-width: none; padding: 0; border: 0; }
+      .document-page + .document-page { margin-top: 0; break-before: page; }
       table, figure { break-inside: avoid; }
     }
   </style>
