@@ -16,6 +16,8 @@ const fmt = value => value === null ? '–' : formatNumber.format(value);
 const rate = value => value === null ? '–' : formatRate.format(value);
 const ratio = (top, bottom) => top !== null && bottom > 0 ? top / bottom : null;
 const labels = { views: 'Landing page views', signups: 'Waitlist signups', preorders: 'Paid pre-orders' };
+const metricColour = { views: '#4c60bd', signups: '#ac651e', preorders: '#4356ad', conversion: '#765aaa' };
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function validateRow(row) {
   const date = String(row.date ?? '').trim();
@@ -115,6 +117,48 @@ function channelOptions(rows) {
   byId('known-channels').replaceChildren(...Array.from(new Set([...seedChannels, ...saved.map(row => row.channel)])).map(channel => new Option(channel, channel)));
 }
 
+function sparkline(days, field) {
+  const canvas = element('canvas', undefined, 'sparkline');
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.width = 360;
+  canvas.height = 58;
+  const points = days.map(day => ({
+    date: dateMs(day.date),
+    value: field === 'conversion' ? ratio(day.converted, day.signups) : day[field]
+  })).filter(point => point.value !== null);
+  if (points.length < 2) {
+    canvas.hidden = true;
+    return canvas;
+  }
+  const max = Math.max(.0001, points.reduce((peak, point) => Math.max(peak, point.value), 0));
+  const first = points[0].date;
+  const span = points.at(-1).date - first;
+  const coords = points.map(point => ({
+    x: 4 + (point.date - first) * 352 / span,
+    y: 51 - point.value * 43 / max
+  }));
+  const context = canvas.getContext('2d');
+  const colour = metricColour[field];
+  const fill = context.createLinearGradient(0, 0, 0, 58);
+  fill.addColorStop(0, colour + '37');
+  fill.addColorStop(1, colour + '02');
+  const trace = () => {
+    context.beginPath();
+    coords.forEach(({x, y}, i) => i ? context.lineTo(x, y) : context.moveTo(x, y));
+  };
+  trace();
+  context.lineTo(coords.at(-1).x, 58);
+  context.lineTo(coords[0].x, 58);
+  context.fillStyle = fill;
+  context.fill();
+  trace();
+  context.strokeStyle = colour;
+  context.lineWidth = 2.5;
+  context.lineJoin = 'round';
+  context.stroke();
+  return canvas;
+}
+
 function renderCards(current, previous) {
   const cards = [
     { title: 'Landing page views', field: 'views', value: fmt(current.views), note: 'Recorded across selected channels' },
@@ -141,7 +185,8 @@ function renderCards(current, previous) {
     } else {
       caption.textContent = card.note;
     }
-    section.append(element('h2', card.title), element('p', card.value, 'kpi-value'), caption);
+    section.append(element('h2', card.title), element('p', card.value, 'kpi-value'), sparkline(chartDays, card.field), caption);
+    if (!motion.matches) section.animate([{ opacity: .45, transform: 'translateY(3px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 220 });
     return section;
   }));
 }
@@ -205,8 +250,8 @@ function drawChart(focus = -1) {
     y: bottom - day[metric] / (step * 4) * (bottom - top)
   }));
   const gradient = ctx.createLinearGradient(0, top, 0, bottom);
-  gradient.addColorStop(0, '#8e76cf50');
-  gradient.addColorStop(1, '#8e76cf00');
+  gradient.addColorStop(0, metricColour[metric] + '40');
+  gradient.addColorStop(1, metricColour[metric] + '00');
   ctx.beginPath();
   chartPoints.forEach(({ x, y }, i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
   ctx.lineTo(chartPoints.at(-1).x, bottom);
@@ -215,7 +260,7 @@ function drawChart(focus = -1) {
   ctx.fill();
   ctx.beginPath();
   chartPoints.forEach(({ x, y }, i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-  ctx.strokeStyle = '#684eac';
+  ctx.strokeStyle = metricColour[metric];
   ctx.lineWidth = 2.3;
   ctx.lineJoin = 'round';
   ctx.stroke();
@@ -228,7 +273,7 @@ function drawChart(focus = -1) {
   }
   if (focus >= 0 || chartPoints.length === 1) {
     const { x, y } = chartPoints[Math.max(focus, 0)];
-    ctx.fillStyle = '#684eac';
+    ctx.fillStyle = metricColour[metric];
     ctx.beginPath();
     ctx.arc(x, y, 4, 0, Math.PI * 2);
     ctx.fill();
@@ -238,8 +283,9 @@ function drawChart(focus = -1) {
 function renderTrend(rows, from, to) {
   const byDate = new Map();
   for (const row of rows) {
-    const day = byDate.get(row.date) ?? { date: row.date, views: 0, signups: 0, preorders: 0 };
+    const day = byDate.get(row.date) ?? { date: row.date, views: 0, signups: 0, preorders: 0, converted: 0 };
     for (const key in labels) day[key] += row[key];
+    if (day.converted !== null) day.converted = row.converted_signups === null ? null : day.converted + row.converted_signups;
     byDate.set(row.date, day);
   }
   chartDays = [];
@@ -257,13 +303,30 @@ function renderTrend(rows, from, to) {
   drawChart();
 }
 
-function renderChannels(rows) {
+function groupChannels(rows) {
   const groups = new Map();
   for (const row of rows) {
     if (!groups.has(row.channel)) groups.set(row.channel, []);
     groups.get(row.channel).push(row);
   }
-  const entries = Array.from(groups, ([channel, records]) => ({ channel, ...stats(records) }));
+  return Array.from(groups, ([channel, records]) => ({ channel, ...stats(records) }));
+}
+
+function renderHighlights(rows, total) {
+  const top = groupChannels(rows).sort((a, b) => b.preorders - a.preorders)[0];
+  const coveredSignups = rows.filter(row => row.converted_signups !== null).reduce((sum, row) => sum + row.signups, 0);
+  const coverage = ratio(coveredSignups, total.signups);
+  byId('top-channel').textContent = total.preorders ? top.channel : 'No orders recorded';
+  byId('top-channel-detail').textContent = total.preorders ? fmt(top.preorders) + ' orders · ' + rate(top.preorders / total.preorders) + ' of selected orders' : 'Orders will appear here once recorded.';
+  byId('blended-cost').textContent = total.costPerOrder === null ? 'Unavailable' : formatMoney.format(total.costPerOrder);
+  byId('blended-cost-detail').textContent = total.spend === null ? 'Add spend for all selected rows.' : formatMoney.format(total.spend) + ' recorded spend · ' + fmt(total.preorders) + ' orders';
+  byId('coverage').textContent = coverage === null ? 'No signups recorded' : rate(coverage) + ' of signups';
+  byId('coverage-detail').textContent = coverage === null ? 'Conversion coverage appears after the first signup.' : fmt(coveredSignups) + ' of ' + fmt(total.signups) + ' signups have conversion data';
+}
+
+function renderChannels(rows) {
+  const entries = groupChannels(rows);
+  const maxOrders = entries.reduce((peak, channel) => Math.max(peak, channel.preorders), 1);
   entries.sort((a, b) => {
     const av = a[sorting.key], bv = b[sorting.key];
     if (av === null || bv === null) return av === bv ? 0 : av === null ? 1 : -1;
@@ -278,7 +341,17 @@ function renderChannels(rows) {
   byId('channel-rows').replaceChildren(...entries.map(row => {
     const tr = element('tr');
     tr.append(element('td', row.channel, 'channel-name'));
-    for (const value of [fmt(row.views), fmt(row.signups), rate(row.signupRate), fmt(row.preorders), rate(row.conversion), row.costPerOrder === null ? '–' : formatMoney.format(row.costPerOrder)]) tr.append(element('td', value));
+    for (const value of [fmt(row.views), fmt(row.signups), rate(row.signupRate)]) tr.append(element('td', value));
+    const cell = element('td');
+    const orders = element('span', undefined, 'channel-orders');
+    const bar = element('span', undefined, 'order-bar');
+    const fill = element('i');
+    fill.style.width = rate(row.preorders / maxOrders);
+    bar.setAttribute('aria-hidden', 'true');
+    bar.append(fill);
+    orders.append(bar, element('b', fmt(row.preorders)));
+    cell.append(orders);
+    tr.append(cell, element('td', rate(row.conversion)), element('td', row.costPerOrder === null ? '–' : formatMoney.format(row.costPerOrder)));
     return tr;
   }));
 }
@@ -289,7 +362,6 @@ function render() {
   buttonState('metric', metric);
   channelOptions(rows);
   const goalOrders = stats(rows).preorders;
-  byId('goal-label').textContent = source === 'example' ? 'Campaign goal · Sample data' : 'Campaign goal';
   byId('goal-count').textContent = fmt(goalOrders);
   byId('goal-progress').value = Math.min(goal, goalOrders);
   byId('goal-caption').textContent = goalOrders < goal ? fmt(goal - goalOrders) + ' to go · All recorded dates' : 'Goal reached · All recorded dates';
@@ -303,20 +375,22 @@ function render() {
   const priorFirst = first === null ? null : first - Number(period) * dayMs;
   const prior = period === 'all' ? [] : filtered.filter(row => dateMs(row.date) >= priorFirst && dateMs(row.date) < first);
 
-  const prefix = source === 'example' ? 'Illustrative data, not Moonshot’s actual results.' : 'Saved in this browser. No live connection.';
-  const rangeLabel = first === null ? '' : '  ' + formatDate.format(first) + ' to ' + formatDate.format(latest) + '.';
-  byId('data-status').textContent = prefix + rangeLabel;
+  byId('data-status').textContent = source === 'example' ? 'Example figures for demonstration. Switch to My data to see your imports.' : 'Saved in this browser. No live connection.';
+  byId('dashboard-source').textContent = source === 'example' ? 'Sample data' : 'My data';
+  byId('campaign-period').textContent = first === null ? 'Campaign overview' : formatDate.format(first) + ' to ' + formatDate.format(latest) + ' · ' + (channelPicker.value || 'All channels');
+  for (const link of document.querySelectorAll('[data-requires-data]')) link.hidden = selectedRows.length === 0;
   byId('empty-state').hidden = selectedRows.length > 0;
   byId('empty-state').querySelector('h2').textContent = rows.length ? 'Nothing recorded for this selection' : 'Add your first campaign numbers';
   byId('empty-state').querySelector('p').textContent = rows.length ? 'Try a wider date range or choose another channel.' : 'Import a daily CSV or add a row for one channel. Your data stays in this browser.';
-  for (const id of ['metrics', 'insights', 'channels-panel']) byId(id).hidden = selectedRows.length === 0;
+  for (const id of ['metrics', 'highlights', 'insights', 'channels-panel']) byId(id).hidden = selectedRows.length === 0;
   if (!selectedRows.length) {
     chartDays = [];
     return;
   }
   const current = stats(selectedRows);
-  renderCards(current, prior.length ? stats(prior) : null);
   renderTrend(selectedRows, first, latest);
+  renderCards(current, prior.length ? stats(prior) : null);
+  renderHighlights(selectedRows, current);
   renderFunnel(current);
   renderChannels(selectedRows);
 }
@@ -418,7 +492,14 @@ for (const button of document.querySelectorAll('button[data-source]')) {
   button.addEventListener('click', () => { source = button.dataset.source; channelPicker.value = ''; render(); });
 }
 for (const button of document.querySelectorAll('button[data-metric]')) {
-  button.addEventListener('click', () => { metric = button.dataset.metric; render(); });
+  button.addEventListener('click', () => {
+    metric = button.dataset.metric;
+    buttonState('metric', metric);
+    chart.setAttribute('aria-label', labels[metric] + ' by day. Numeric values are listed under View daily numbers.');
+    byId('chart-tooltip').hidden = true;
+    drawChart();
+    if (!motion.matches) chart.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 240 });
+  });
 }
 for (const button of document.querySelectorAll('button[data-sort]')) {
   button.addEventListener('click', () => {
@@ -467,5 +548,15 @@ chart.addEventListener('pointermove', event => {
 });
 chart.addEventListener('pointerleave', () => { byId('chart-tooltip').hidden = true; drawChart(); });
 new ResizeObserver(() => drawChart()).observe(chart.parentElement);
+const sectionLinks = [...document.querySelectorAll('.rail-links a')];
+function syncSectionLinks() {
+  const active = location.hash || '#overview';
+  for (const link of sectionLinks) {
+    if (link.hash === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', syncSectionLinks);
+syncSectionLinks();
 if (saved.length) source = 'saved';
 render();

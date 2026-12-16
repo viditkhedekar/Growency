@@ -12,6 +12,7 @@
   <script src="/moonshot-dashboard.js" type="module"></script>
 </head>
 <body>
+  <a class="skip-link" href="#overview">Skip to dashboard</a>
   <header class="growency-header">
     <div class="growency-bar">
       <a class="growency-brand" href="/" aria-label="Growency home"><img src="/favicon.svg" alt="" width="22" height="22"> growency</a>
@@ -23,15 +24,30 @@
     </div>
   </header>
 
-  <main class="dashboard">
+  <div class="dashboard-shell">
+    <aside class="dashboard-rail" aria-label="Dashboard navigation">
+      <div class="rail-project">
+        <span class="project-icon" aria-hidden="true"></span>
+        <div><strong>Moonshot</strong><span>Luna campaign</span></div>
+      </div>
+      <nav class="rail-links" aria-label="Dashboard sections">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#trends" data-requires-data>Trends</a>
+        <a href="#funnel" data-requires-data>Funnel</a>
+        <a href="#channels-panel" data-requires-data>Channels</a>
+      </nav>
+      <a class="rail-plan" href="/moonshot">Read the growth plan <span aria-hidden="true">↗</span></a>
+    </aside>
+
+  <main class="dashboard" id="overview" tabindex="-1">
     <section class="campaign-hero" aria-labelledby="dashboard-title">
       <div class="campaign-intro">
-        <p class="hero-kicker">Moonshot / Luna</p>
-        <h1 id="dashboard-title">Campaign overview</h1>
-        <p>Track interest from the first page view to a paid pre-order.</p>
+        <p id="dashboard-source" class="hero-kicker">Sample data</p>
+        <h1 id="dashboard-title">Luna campaign</h1>
+        <p id="campaign-period">Campaign overview</p>
       </div>
       <div class="goal">
-        <p id="goal-label">Campaign goal · Sample data</p>
+        <p>Campaign goal</p>
         <div class="goal-count"><strong id="goal-count">0</strong><span> / 300 paid pre-orders</span></div>
         <progress id="goal-progress" max="300" value="0" aria-label="Progress towards 300 paid pre-orders"></progress>
         <div class="goal-status"><span id="goal-caption">0 to go</span><span id="goal-percentage">0%</span></div>
@@ -56,7 +72,7 @@
       </div>
       <button type="button" id="open-data" class="button primary">Manage data</button>
     </div>
-    <p id="data-status" class="data-status"></p>
+    <p id="data-status" class="data-status" role="status"></p>
     <noscript><p class="panel empty">Enable JavaScript to use this dashboard.</p></noscript>
 
     <section id="empty-state" class="panel empty" hidden>
@@ -66,9 +82,14 @@
     </section>
 
     <div id="metrics" class="kpi-grid" aria-label="Key campaign metrics" hidden></div>
+    <section id="highlights" class="highlights" aria-label="Campaign highlights" hidden>
+      <div class="highlight"><p>Leading order channel</p><strong id="top-channel"></strong><span id="top-channel-detail"></span></div>
+      <div class="highlight"><p>Cost per order</p><strong id="blended-cost"></strong><span id="blended-cost-detail"></span></div>
+      <div class="highlight"><p>Waitlist tracking coverage</p><strong id="coverage"></strong><span id="coverage-detail"></span></div>
+    </section>
 
     <div id="insights" class="insights-grid" hidden>
-      <section class="panel trend" aria-labelledby="trend-title">
+      <section class="panel trend" id="trends" aria-labelledby="trend-title">
         <div class="panel-heading">
           <div><h2 id="trend-title">Campaign trend</h2><p id="trend-period"></p></div>
           <div class="segmented chart-tabs" aria-label="Chart metric">
@@ -92,7 +113,7 @@
         </details>
       </section>
 
-      <section class="panel funnel" aria-labelledby="funnel-title">
+      <section class="panel funnel" id="funnel" aria-labelledby="funnel-title">
         <div class="panel-heading"><div><h2 id="funnel-title">Waitlist funnel</h2><p>Selected dates and channels</p></div></div>
         <ol id="funnel-rows"></ol>
         <p id="funnel-note" class="funnel-note"></p>
@@ -123,6 +144,7 @@
       <p class="table-note">Cost per order uses recorded spend and paid pre-orders. Waitlist conversion uses signups that eventually ordered, grouped by signup date.</p>
     </section>
   </main>
+  </div>
 
   <footer class="growency-footer">
     <div class="growency-bar">
