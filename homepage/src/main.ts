@@ -108,20 +108,6 @@ async function initMotion() {
 }
 
 
-const milestones = Array.from(document.querySelectorAll<HTMLAnchorElement>('.milestones a'));
-function showMilestone() {
-  const active = [...milestones].reverse().find(link => {
-    const section = document.getElementById(link.hash.slice(1));
-    return section && section.getBoundingClientRect().top <= innerHeight * .34;
-  }) ?? milestones[0];
-  for (const link of milestones) {
-    if (link === active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}
-window.addEventListener('scroll', showMilestone, { passive: true });
-showMilestone();
-
 const examples = ['market your SaaS', 'fill your school places', 'sell your clothing line', 'launch your app', 'sell more products online', 'book more consultations'];
 const example = document.querySelector<HTMLElement>('[data-example]')!;
 if (!reduceMotion) {

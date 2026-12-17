@@ -173,12 +173,12 @@
 }
 .pill--ghost {
   color: var(--paper);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.12);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 .pill--ghost:hover {
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.24);
 }
 .pill--large {
   min-height: 56px;
@@ -943,53 +943,9 @@
 .hero.intro-only .hero__stage { background: #fff; }
 .reel { height: 145svh; }
 .reel__sticky { height: 100svh; }
-.reel__frame { touch-action: pan-y pinch-zoom; }
-.reel__frame.is-draggable { cursor: grab; }
-.reel__frame.is-dragging { cursor: grabbing; }
 .reel__video { pointer-events: none; }
 .reel__copy { pointer-events: none; }
 .reel__actions a { pointer-events: auto; }
-.reel-controls:not([hidden]) {
-  position: absolute;
-  right: 76px;
-  top: 80px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  max-width: calc(100% - 100px);
-  padding: 4px 11px 4px 4px;
-  border-radius: 999px;
-  background: rgb(17 17 20 / .9);
-  color: #fff;
-}
-.reel-toggle {
-  min-width: 62px;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
-  font: 650 13px var(--font);
-  cursor: pointer;
-}
-.reel-scrub {
-  display: grid;
-  grid-template-columns: auto minmax(45px, 100px);
-  align-items: center;
-  gap: 8px;
-  padding: 0 3px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.reel-scrub input {
-  width: 100%;
-  min-height: 44px;
-  accent-color: var(--gold-highlight);
-  cursor: ew-resize;
-}
-.reel-controls :focus-visible { outline-color: var(--gold-highlight); }
 .reel__title { text-wrap: balance; letter-spacing: -.045em; }
 .industries {
   display: flex;
@@ -1079,7 +1035,7 @@
   gap: 4px;
   min-height: 44px;
   padding: 0 9px;
-  border: 1px solid var(--gold-edge);
+  border: 0;
   border-radius: 999px;
   color: #fff;
   background: #201911;
@@ -1116,8 +1072,6 @@
   .team-pictures a:hover img { transform: translateY(-4px); }
 }
 @media (max-width: 720px) {
-  .reel-controls:not([hidden]) { right: 68px; top: 71px; }
-  .reel-scrub { grid-template-columns: auto minmax(36px, 60px); }
   .reel__note { left: auto; right: 12px; max-width: 51%; text-align: right; }
   .reel__copy { bottom: 76px; }
 }

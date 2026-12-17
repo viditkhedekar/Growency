@@ -80,7 +80,6 @@ a:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 4px; }
 .blog-button {
   gap: 6px;
   padding-inline: clamp(10px, 2vw, 16px);
-  border: 1px solid var(--gold-edge);
   border-radius: 999px;
   background: var(--gold-light);
   color: #251a0b;
